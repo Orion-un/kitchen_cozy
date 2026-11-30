@@ -3,26 +3,27 @@ const VECTOR_SPRITES = {
     egg: `<svg class="vector-icon" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#8c5828" stroke-width="3"/><path d="M23,22 Q27,16 32,17" fill="none" stroke="#fff7e4" stroke-width="2.5" stroke-linecap="round"/></svg>`,
     egg_cooked: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M13,34 C9,21 24,11 37,14 C50,17 56,28 51,41 C46,53 19,51 13,34 Z" fill="#ffffff" stroke="#8c5828" stroke-width="2.5"/><circle cx="33" cy="33" r="10" fill="#ffb703" stroke="#d97706" stroke-width="2"/><circle cx="30" cy="29" r="3" fill="#fff3b0"/></svg>`,
     bacon: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M12,20 Q23,12 32,20 T52,20 L52,44 Q41,52 32,44 T12,44 Z" fill="#e05a47" stroke="#6e241b" stroke-width="2.5"/><path d="M12,28 Q23,20 32,28 T52,28" fill="none" stroke="#ffd6a5" stroke-width="3"/><path d="M12,36 Q23,28 32,36 T52,36" fill="none" stroke="#ffd6a5" stroke-width="2.5"/></svg>`,
-    bread: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M14,24 C14,13 50,13 50,24 L48,49 C48,52 16,52 16,49 Z" fill="#e8b878" stroke="#6e3f24" stroke-width="3"/><path d="M20,23 C20,18 44,18 44,23" fill="none" stroke="#f7d5a3" stroke-width="2.5"/></svg>`,
+    bread: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="13" y="16" width="38" height="34" rx="7" fill="#e8b878" stroke="#6e3f24" stroke-width="3"/><rect x="18" y="21" width="28" height="24" rx="4" fill="#fff3d6" stroke="#d49a5a" stroke-width="1.5"/></svg>`,
+    bread_cooked: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="13" y="16" width="38" height="34" rx="7" fill="#b86b28" stroke="#5c2c0c" stroke-width="3"/><rect x="18" y="21" width="28" height="24" rx="4" fill="#e8a85a" stroke="#9c5518" stroke-width="1.5"/></svg>`,
     dough: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M13,39 C13,21 51,21 51,39 C51,47 13,47 13,39 Z" fill="#fff2d6" stroke="#8c5828" stroke-width="2.5"/><path d="M22,30 Q32,25 42,30" fill="none" stroke="#e6ccb2" stroke-width="2" stroke-linecap="round"/></svg>`,
     dough_baked: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M12,37 C12,17 52,17 52,37 C52,47 12,47 12,37 Z" fill="#d97b29" stroke="#5c2c0c" stroke-width="2.5"/><path d="M20,28 Q32,22 44,28" fill="none" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/></svg>`,
     tomato: `<svg class="vector-icon" viewBox="0 0 64 64"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#6e161d" stroke-width="2.5"/><path d="M32,17 L28,11 L32,14 L36,11 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="1.5"/><circle cx="26" cy="29" r="3.5" fill="#ff8fa3" opacity="0.7"/></svg>`,
     tomato_chopped: `<svg class="vector-icon" viewBox="0 0 64 64"><circle cx="22" cy="37" r="11" fill="#e63946" stroke="#6e161d" stroke-width="2"/><circle cx="42" cy="34" r="11" fill="#ff5964" stroke="#6e161d" stroke-width="2"/><circle cx="32" cy="22" r="9" fill="#e63946" stroke="#6e161d" stroke-width="2"/></svg>`,
-    cheese: `<svg class="vector-icon" viewBox="0 0 64 64"><polygon points="10,45 54,45 45,19" fill="#ffd166" stroke="#8c5828" stroke-width="2.5"/><circle cx="28" cy="37" r="3" fill="#e09f3e"/><circle cx="39" cy="33" r="2.5" fill="#e09f3e"/><circle cx="35" cy="40" r="2" fill="#e09f3e"/></svg>`,
-    herbs: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M18,46 Q30,18 46,16 Q38,38 18,46 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="2.5"/><path d="M20,44 Q32,30 42,19" fill="none" stroke="#b7e4c7" stroke-width="2"/></svg>`,
+    cheese: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M12,44 C12,24 52,24 52,44 C42,48 22,48 12,44 Z" fill="#ffd166" stroke="#8c5828" stroke-width="2.5"/><circle cx="26" cy="37" r="2.8" fill="#e09f3e"/><circle cx="38" cy="35" r="2.2" fill="#e09f3e"/></svg>`,
+    pepper: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="21" y="21" width="22" height="29" rx="5" fill="#4a3728" stroke="#24180f" stroke-width="2.5"/><rect x="23" y="14" width="18" height="8" rx="2" fill="#d97706" stroke="#24180f" stroke-width="2"/><circle cx="28" cy="18" r="1.2" fill="#fff7e4"/><circle cx="32" cy="18" r="1.2" fill="#fff7e4"/><circle cx="36" cy="18" r="1.2" fill="#fff7e4"/><circle cx="28" cy="35" r="2.2" fill="#22170e"/><circle cx="35" cy="32" r="2.2" fill="#22170e"/><circle cx="33" cy="41" r="2.2" fill="#22170e"/></svg>`,
     salt: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="21" y="20" width="22" height="30" rx="5" fill="#f8f9fa" stroke="#495057" stroke-width="2.5"/><rect x="23" y="14" width="18" height="7" rx="2" fill="#ced4da" stroke="#495057" stroke-width="2"/><circle cx="28" cy="17" r="1.2" fill="#495057"/><circle cx="32" cy="17" r="1.2" fill="#495057"/><circle cx="36" cy="17" r="1.2" fill="#495057"/></svg>`
 };
 
-// Позиции сборки каждого ингредиента в единую композицию на тарелке (tx, ty, rot, zIndex)
+// Слои сборки блюда на тарелке: основа снизу, начинка по центру, приправы сверху
 const PLATE_LAYER_LAYOUTS = {
-    bread:  { tx: -12, ty: 8,   rot: -8,  z: 2 },
-    dough:  { tx: 0,   ty: 6,   rot: 0,   z: 2 },
-    bacon:  { tx: 10,  ty: 7,   rot: 10,  z: 3 },
-    egg:    { tx: 0,   ty: -3,  rot: -3,  z: 4 },
-    tomato: { tx: -11, ty: 4,   rot: -12, z: 4 },
-    cheese: { tx: 11,  ty: -2,  rot: 12,  z: 5 },
-    herbs:  { tx: 0,   ty: -12, rot: 8,   z: 6 },
-    salt:   { tx: 13,  ty: -10, rot: 15,  z: 6 }
+    bread:  { tx: 0,   ty: 5,   rot: -4,  z: 2 },
+    dough:  { tx: 0,   ty: 5,   rot: 0,   z: 2 },
+    tomato: { tx: -6,  ty: 2,   rot: -6,  z: 3 },
+    egg:    { tx: 0,   ty: 1,   rot: 0,   z: 4 },
+    bacon:  { tx: 2,   ty: -3,  rot: 8,   z: 5 },
+    cheese: { tx: 0,   ty: 0,   rot: 0,   z: 5 },
+    pepper: { tx: 14,  ty: -12, rot: 14,  z: 7 },
+    salt:   { tx: -14, ty: -12, rot: -14, z: 7 }
 };
 
 function getIngredientVisual(key) {
@@ -64,6 +65,7 @@ const soundFX = {
     pop() { this.playTone(360, 0.08, 'sine', 0.05, 520); },
     drop() { this.playTone(220, 0.11, 'triangle', 0.06, 150); },
     chop() { this.playTone(680, 0.06, 'square', 0.03, 240); },
+    sprinkle() { this.playTone(920, 0.05, 'triangle', 0.03, 640); },
     sizzle() { this.playTone(190, 0.07, 'sawtooth', 0.015, 250); },
     kettle() { this.playTone(880, 0.22, 'sine', 0.04, 1046); },
     success() {
@@ -81,7 +83,7 @@ const ITEMS_DB = {
     dough: { id: 'dough', name: 'Тесто', category: 'fridge', cookable: false, bakeable: true, choppable: false },
     tomato: { id: 'tomato', name: 'Помидор', category: 'fridge', cookable: false, bakeable: false, choppable: true },
     cheese: { id: 'cheese', name: 'Сыр', category: 'fridge', cookable: false, bakeable: false, choppable: true },
-    herbs: { id: 'herbs', name: 'Зелень', category: 'spices', cookable: false, bakeable: false, choppable: false },
+    pepper: { id: 'pepper', name: 'Перец', category: 'spices', cookable: false, bakeable: false, choppable: false },
     salt: { id: 'salt', name: 'Соль', category: 'spices', cookable: false, bakeable: false, choppable: false }
 };
 
@@ -92,14 +94,14 @@ const RECIPES = [
         guestQuote: '«Мурр, солнышко греет, хочется чего-нибудь тёплого...»',
         title: 'Завтрак с глазуньей',
         reward: 45,
-        desc: 'Тарелка: жареное яйцо, жареный бекон, тост, зелень',
+        desc: 'Тарелка: тост, жареное яйцо, жареный бекон, перец',
         requirements: [
+            { id: 'bread', state: 'cooked' },
             { id: 'egg', state: 'cooked' },
             { id: 'bacon', state: 'cooked' },
-            { id: 'bread', state: 'cooked' },
-            { id: 'herbs', state: 'raw' }
+            { id: 'pepper', state: 'raw' }
         ],
-        steps: '1. Пожарь яйцо, бекон и хлеб на сковороде. 2. Переложи на тарелку и добавь зелень.'
+        steps: '1. Пожарь хлеб, яйцо и бекон на сковороде. 2. Собери на тарелке: тост, яйцо, бекон и присыпь перцем.'
     },
     {
         id: 'bruschetta',
@@ -107,14 +109,14 @@ const RECIPES = [
         guestQuote: '«Заглянул на минутку за свежей хрустящей брускеттой!»',
         title: 'Брускетта с томатами и сыром',
         reward: 35,
-        desc: 'Тарелка: тост, нарезанный помидор, сыр, зелень',
+        desc: 'Тарелка: тост, нарезанный помидор, сыр, перец',
         requirements: [
             { id: 'bread', state: 'cooked' },
             { id: 'tomato', state: 'chopped' },
             { id: 'cheese', state: 'raw' },
-            { id: 'herbs', state: 'raw' }
+            { id: 'pepper', state: 'raw' }
         ],
-        steps: '1. Поджарь хлеб на сковороде. 2. Нарежь помидор на доске. 3. Собери на тарелке с сыром и зеленью.'
+        steps: '1. Поджарь хлеб на сковороде. 2. Нарежь помидор на доске. 3. Собери на тарелке с сыром и присыпь перцем.'
     },
     {
         id: 'warm_bun_snack',
@@ -122,13 +124,13 @@ const RECIPES = [
         guestQuote: '«Обожаю запах свежей выпечки из духовки к вечеру...»',
         title: 'Тёплая булочка с сыром',
         reward: 50,
-        desc: 'Тарелка: выпеченное тесто, сыр, зелень',
+        desc: 'Тарелка: выпеченное тесто, сыр, перец',
         requirements: [
             { id: 'dough', state: 'baked' },
             { id: 'cheese', state: 'raw' },
-            { id: 'herbs', state: 'raw' }
+            { id: 'pepper', state: 'raw' }
         ],
-        steps: '1. Перетащи тесто в духовку и включи духовку (♨️). 2. Когда испечётся, переложи на тарелку с сыром и зеленью.'
+        steps: '1. Перетащи тесто в духовку и включи духовку (♨️). 2. Когда испечётся, переложи на тарелку, добавь сыр (он расплавится!) и перец.'
     }
 ];
 
@@ -278,6 +280,24 @@ function spawnChopSparks() {
     }
 }
 
+function spawnPepperSprinkle() {
+    const fx = document.getElementById('plate-sprinkle-fx');
+    if (!fx) return;
+    for (let i = 0; i < 16; i++) {
+        const grain = document.createElement('div');
+        grain.className = 'pepper-grain';
+        const px = (Math.random() - 0.5) * 34;
+        const py = (Math.random() - 0.35) * 26;
+        grain.style.setProperty('--px', px + 'px');
+        grain.style.setProperty('--py', py + 'px');
+        grain.style.left = (42 + Math.random() * 32) + 'px';
+        grain.style.top = (34 + Math.random() * 24) + 'px';
+        grain.style.animationDelay = (i * 25) + 'ms';
+        fx.appendChild(grain);
+        setTimeout(() => grain.remove(), 750);
+    }
+}
+
 function spawnKettleSteam() {
     const container = document.getElementById('kettle-steam');
     if (!container) return;
@@ -411,7 +431,13 @@ function applyDropToZone(targetZone, x, y) {
         bounceStation('station-oven');
     } else if (targetZone === 'plate') {
         state.plateItems.push(item);
-        soundFX.drop();
+        if (item.id === 'pepper') {
+            soundFX.sprinkle();
+            spawnPepperSprinkle();
+            showToast('🫙 Присыпали блюдо перцем!');
+        } else {
+            soundFX.drop();
+        }
         bounceStation('station-plate');
     } else if (targetZone === 'sink') {
         soundFX.chop();
@@ -469,6 +495,7 @@ function openDrawer(category, title) {
 // --- 8. Отрисовка зон и сборка блюда на тарелке ---
 function resolveIconKey(itemObj) {
     if (itemObj.id === 'egg' && itemObj.state === 'cooked') return 'egg_cooked';
+    if (itemObj.id === 'bread' && itemObj.state === 'cooked') return 'bread_cooked';
     if (itemObj.id === 'tomato' && itemObj.state === 'chopped') return 'tomato_chopped';
     if (itemObj.id === 'dough' && itemObj.state === 'baked') return 'dough_baked';
     return itemObj.id;
@@ -524,18 +551,24 @@ function createPlateLayerElement(itemObj, index) {
     const freshClass = itemObj._isFresh ? ' fresh-layer' : '';
     itemObj._isFresh = false;
 
+    const hasBakedBunOnPlate = state.plateItems.some(i => i.id === 'dough' && i.state === 'baked');
+    const isMeltingCheeseOnBun = itemObj.id === 'cheese' && hasBakedBunOnPlate;
+
     const baseLayout = PLATE_LAYER_LAYOUTS[itemObj.id] || { tx: 0, ty: 0, rot: 0, z: 3 };
-    const spreadOffset = (index % 3 - 1) * 5;
+    const spreadOffset = (index % 3 - 1) * 3;
     const tx = baseLayout.tx + spreadOffset;
     const ty = baseLayout.ty;
     const rot = baseLayout.rot;
 
-    el.className = `plate-layer ${itemObj.state}${freshClass}`;
+    const meltClass = isMeltingCheeseOnBun ? ' cheese-melt' : '';
+    const zIndex = isMeltingCheeseOnBun ? 6 : (baseLayout.z + index);
+
+    el.className = `plate-layer ${itemObj.state}${freshClass}${meltClass}`;
     el.style.setProperty('--tx', `${tx}px`);
     el.style.setProperty('--ty', `${ty}px`);
     el.style.setProperty('--rot', `${rot}deg`);
     el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`;
-    el.style.zIndex = String(baseLayout.z + index);
+    el.style.zIndex = String(zIndex);
 
     const iconKey = resolveIconKey(itemObj);
     el.innerHTML = getIngredientVisual(iconKey);
@@ -677,7 +710,7 @@ function checkOrder(e) {
         renderPlate();
         renderHud();
     } else {
-        showToast('🤔 Проверь нарезку, жарку или выпечку в духовке!');
+        showToast('🤔 Проверь нарезку, жарку, выпечку или перец!');
     }
 }
 
@@ -694,7 +727,7 @@ function renderRecipeBook() {
 // --- 11. События ---
 function setupEventListeners() {
     document.getElementById('zone-fridge').addEventListener('click', () => openDrawer('fridge', '❄️ Холодильник'));
-    document.getElementById('zone-spices').addEventListener('click', () => openDrawer('spices', '🌿 Шкафчик со специями'));
+    document.getElementById('zone-spices').addEventListener('click', () => openDrawer('spices', '🫙 Шкафчик со специями'));
     document.getElementById('zone-dishes').addEventListener('click', () => {
         soundFX.pop();
         showToast('🍽️ Доска, сковорода, духовка и тарелка готовы к работе!');
