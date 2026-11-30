@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pelican Home Cafe — Уютная кухня</title>
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
     <div id="game-container" class="time-morning">
@@ -152,6 +152,7 @@
                         <span class="zone-hint">Тарелка</span>
                         <div class="serving-plate" id="serving-plate">
                             <div class="plate-dish-assembly" id="plate-dish-assembly"></div>
+                            <div class="plate-pepper-dots" id="plate-pepper-dots"></div>
                             <div class="plate-sprinkle-fx" id="plate-sprinkle-fx"></div>
                         </div>
                         <button class="serve-btn hidden" id="btn-serve">Подать ✨</button>
@@ -180,7 +181,12 @@
                         <div class="oven-door" id="station-oven" data-zone="oven" title="Духовка">
                             <div class="oven-window" id="oven-window">
                                 <div class="oven-warmth" id="oven-warmth"></div>
-                                <div class="oven-contents" id="oven-contents"></div>
+                                <div class="oven-rack">
+                                    <div class="baking-tray" id="baking-tray">
+                                        <div class="oven-contents" id="oven-contents"></div>
+                                    </div>
+                                </div>
+                                <div class="oven-steam" id="oven-steam"></div>
                             </div>
                             <button class="oven-knob" id="btn-oven-toggle" title="Включить/выключить духовку">♨️</button>
                         </div>
@@ -225,6 +231,6 @@
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=15"></script>
+    <script src="game.js?v=16"></script>
 </body>
 </html>
