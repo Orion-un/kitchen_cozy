@@ -1,0 +1,747 @@
+:root {
+    --wall-color: #f6ebd9;
+    --wood-light: #d7a87e;
+    --wood-dark: #8c583a;
+    --counter-top: #fffaf0;
+    --fridge-color: #cde0d5;
+    --accent-warm: #e07a5f;
+    --text-main: #4a3728;
+    --sun-tint: rgba(255, 223, 148, 0.28);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #2b211a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    max-width: 1280px;
+    height: 100vh;
+    max-height: 760px;
+    background: url('assets/kitchen-bg.jpg') center / cover no-repeat, var(--wall-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Cozy Солнечный свет и атмосфера --- */
+.sunlight-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 244, 204, 0.42) 0%, rgba(255, 214, 153, 0.14) 45%, rgba(74, 55, 40, 0.12) 100%);
+    pointer-events: none;
+    z-index: 50;
+}
+
+.dust-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 51;
+}
+
+.dust {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 250, 220, 0.8);
+    border-radius: 50%;
+    animation: floatDust 8s infinite ease-in-out;
+}
+
+@keyframes floatDust {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+    50% { transform: translateY(-25px) translateX(15px); opacity: 0.85; }
+}
+
+/* --- Верхняя панель --- */
+.top-bar {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 24px;
+    pointer-events: none;
+}
+
+.orders-panel, .controls-panel {
+    pointer-events: auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.order-card {
+    background: rgba(255, 253, 249, 0.94);
+    border: 2px solid #e6d5c1;
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 12px rgba(74, 55, 40, 0.1);
+    max-width: 360px;
+}
+
+.order-badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #f2cc8f;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.order-card h3 {
+    font-size: 15px;
+    margin: 4px 0 2px;
+}
+
+.order-card p {
+    font-size: 12px;
+    color: #7a6250;
+}
+
+.coins-box {
+    background: rgba(255, 253, 249, 0.94);
+    border: 2px solid #e6d5c1;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.ui-btn {
+    background: var(--accent-warm);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b85d43;
+    transition: transform 0.1s;
+}
+
+.ui-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #b85d43;
+}
+
+/* --- Сцена кухни --- */
+.kitchen-scene {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 24px 16px;
+}
+
+.wall-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px 10px 230px;
+    height: 44%;
+}
+
+/* Шкафчики */
+.cabinet {
+    width: 150px;
+    height: 170px;
+    background: rgba(215, 168, 126, 0.78);
+    backdrop-filter: blur(1px);
+    border: 4px solid var(--wood-dark);
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.cabinet:hover {
+    transform: scale(1.03);
+}
+
+.cabinet-door {
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--wood-dark);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: rgba(226, 182, 141, 0.85);
+    font-weight: bold;
+}
+
+.cabinet-door .handle {
+    position: absolute;
+    right: 10px;
+    width: 6px;
+    height: 28px;
+    background: var(--wood-dark);
+    border-radius: 4px;
+}
+
+/* Окно */
+.window-frame {
+    width: 340px;
+    height: 210px;
+    background: rgba(255, 253, 249, 0.35);
+    border: 10px solid var(--wood-dark);
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(255, 200, 100, 0.35);
+    overflow: hidden;
+}
+
+.window-sky {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(168, 218, 220, 0.35) 0%, rgba(241, 250, 238, 0.25) 75%, rgba(255, 232, 179, 0.35) 100%);
+    position: relative;
+}
+
+.sun-glow {
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle, rgba(255, 243, 176, 0.7) 20%, rgba(255, 243, 176, 0) 70%);
+    border-radius: 50%;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 20px;
+    height: 18px;
+}
+
+.cloud-1 { width: 70px; top: 35px; left: 40px; animation: moveCloud 25s linear infinite; }
+.cloud-2 { width: 50px; top: 65px; left: 180px; animation: moveCloud 35s linear infinite reverse; }
+
+@keyframes moveCloud {
+    0% { transform: translateX(-20px); }
+    50% { transform: translateX(30px); }
+    100% { transform: translateX(-20px); }
+}
+
+.tree-foliage {
+    position: absolute;
+    bottom: 10px;
+    right: -15px;
+    width: 120px;
+    height: 90px;
+    background: rgba(129, 178, 154, 0.45);
+    border-radius: 50% 50% 0 0;
+}
+
+.window-sill {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 16px;
+    background: var(--wood-dark);
+}
+
+.plant-pot {
+    position: absolute;
+    bottom: 12px;
+    left: 24px;
+    font-size: 32px;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.2));
+}
+
+/* --- Нижняя линия: Холодильник и столешница --- */
+.counter-area {
+    display: flex;
+    align-items: flex-end;
+    height: 54%;
+    gap: 16px;
+}
+
+/* Холодильник */
+.fridge {
+    width: 190px;
+    height: 360px;
+    background: rgba(205, 224, 213, 0.84);
+    backdrop-filter: blur(1px);
+    border: 4px solid #8fa89b;
+    border-radius: 18px 18px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    z-index: 10;
+}
+
+.fridge:hover {
+    transform: translateY(-4px);
+}
+
+.fridge-top {
+    height: 62%;
+    border-bottom: 4px solid #8fa89b;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fridge-bottom {
+    height: 38%;
+    position: relative;
+}
+
+.fridge-handle {
+    position: absolute;
+    right: 14px;
+    top: 25%;
+    width: 8px;
+    height: 45px;
+    background: #f4f1de;
+    border: 2px solid #8fa89b;
+    border-radius: 6px;
+}
+
+.fridge-label {
+    font-weight: bold;
+    color: #4f6d5e;
+    background: rgba(255,255,255,0.78);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+/* Столешница */
+.countertop {
+    flex: 1;
+    height: 230px;
+    background: rgba(215, 168, 126, 0.82);
+    backdrop-filter: blur(1px);
+    border: 4px solid var(--wood-dark);
+    border-top: 16px solid var(--counter-top);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1.3fr 0.7fr;
+    gap: 10px;
+    padding: 12px;
+    position: relative;
+}
+
+.work-station {
+    background: rgba(255, 250, 240, 0.65);
+    border: 2px dashed rgba(140, 88, 58, 0.45);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.work-station.drag-over {
+    background: rgba(129, 178, 154, 0.45);
+    border-color: #3d7a5d;
+}
+
+.zone-hint {
+    position: absolute;
+    top: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #7a5238;
+    opacity: 0.9;
+    background: rgba(255, 253, 249, 0.75);
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+/* Разделочная доска */
+.cutting-board {
+    width: 145px;
+    height: 100px;
+    background: #c68b59;
+    border: 3px solid #8c583a;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 0 #8c583a;
+}
+
+/* Тарелка подачи */
+.serving-plate {
+    width: 135px;
+    height: 135px;
+    background: #ffffff;
+    border: 6px solid #e0dcd3;
+    border-radius: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.serve-btn {
+    position: absolute;
+    bottom: -14px;
+    background: #81b29a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #52796f;
+    z-index: 20;
+}
+
+/* Плита */
+.stove-unit {
+    background: rgba(232, 228, 220, 0.92);
+    border: 3px solid #9e9a91;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+}
+
+.stove-top {
+    height: 68%;
+    background: #3d405b;
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.burner {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #2b2d42;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.fire-ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    transition: all 0.3s;
+}
+
+.fire-ring.active {
+    border-color: #ff6b35;
+    box-shadow: 0 0 18px #ff6b35, inset 0 0 12px #ff9f1c;
+    animation: pulseFire 0.8s infinite alternate;
+}
+
+@keyframes pulseFire {
+    from { transform: scale(0.97); }
+    to { transform: scale(1.03); }
+}
+
+.frying-pan {
+    width: 96px;
+    height: 96px;
+    background: #4a4e69;
+    border: 4px solid #22223b;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.frying-pan::after {
+    content: '';
+    position: absolute;
+    right: -36px;
+    width: 38px;
+    height: 10px;
+    background: #22223b;
+    border-radius: 0 6px 6px 0;
+}
+
+.stove-knob {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    background: #f4f1de;
+    border: 2px solid #22223b;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.oven-door {
+    height: 28%;
+    background: #d6d2c9;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.oven-window {
+    width: 75%;
+    height: 60%;
+    background: #2b2d42;
+    border-radius: 4px;
+}
+
+/* Раковина */
+.sink-unit {
+    background: rgba(207, 216, 220, 0.9);
+    border: 3px solid #90a4ae;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.faucet {
+    width: 10px;
+    height: 24px;
+    background: #78909c;
+    border-radius: 4px 4px 0 0;
+    margin-bottom: 4px;
+}
+
+.sink-basin {
+    width: 80%;
+    height: 65%;
+    background: rgba(236, 239, 241, 0.9);
+    border: 2px solid #b0bec5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- Ингредиенты и анимация готовки --- */
+.food-item {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    position: relative;
+    transition: transform 0.15s, filter 0.5s;
+    z-index: 15;
+}
+
+.food-item:active {
+    cursor: grabbing;
+    transform: scale(1.12);
+}
+
+.food-item.cooked {
+    filter: sepia(0.35) saturate(1.4) brightness(0.95);
+}
+
+.food-item.burnt {
+    filter: brightness(0.25) grayscale(0.8);
+}
+
+.sprite-img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+}
+
+.food-label {
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 1px 5px;
+    border-radius: 6px;
+    margin-top: -4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Прогресс бар жарки */
+.cook-progress {
+    position: absolute;
+    bottom: -8px;
+    width: 48px;
+    height: 5px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cook-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #81b29a;
+    transition: width 0.2s linear, background 0.3s;
+}
+
+/* Пар при готовке */
+.steam-bubble {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    animation: riseSteam 1.4s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes riseSteam {
+    0% { transform: translateY(0) scale(0.6); opacity: 0.9; }
+    100% { transform: translateY(-45px) scale(1.6); opacity: 0; }
+}
+
+/* --- Выдвижные окна и модалки --- */
+.drawer-modal {
+    position: absolute;
+    bottom: 20px;
+    left: 225px;
+    width: 340px;
+    background: #fffdf9;
+    border: 3px solid var(--wood-dark);
+    border-radius: 16px;
+    padding: 16px;
+    z-index: 80;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.drawer-header, .book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.drawer-tip {
+    font-size: 12px;
+    color: #7a6250;
+    margin-bottom: 12px;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.storage-slot {
+    background: #f6ebd9;
+    border: 2px solid #e6d5c1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: grab;
+}
+
+.storage-slot:hover {
+    border-color: var(--accent-warm);
+}
+
+.close-btn {
+    background: #e6d5c1;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(43, 33, 26, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.recipe-book {
+    width: 520px;
+    max-width: 90%;
+    background: #fffdf9;
+    border: 4px solid var(--wood-dark);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.recipe-item {
+    background: #f6ebd9;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.recipe-item h4 {
+    color: var(--accent-warm);
+    margin-bottom: 4px;
+}
+
+.toast-message {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    background: #3d405b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    z-index: 120;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.hidden {
+    display: none !important;
+}

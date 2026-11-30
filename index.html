@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Home Cafe — Домашняя кухня</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Слой солнечного света и пылинок -->
+        <div class="sunlight-overlay"></div>
+        <div class="dust-particles" id="dust-container"></div>
+
+        <!-- Верхняя панель: Заказы и Книга рецептов -->
+        <header class="top-bar">
+            <div class="orders-panel" id="orders-panel">
+                <div class="order-card" id="current-order">
+                    <span class="order-badge">Новый заказ</span>
+                    <h3 id="order-title">Завтрак с глазуньей</h3>
+                    <p id="order-desc">Тарелка: жареное яйцо, жареный бекон, тост, зелень</p>
+                </div>
+            </div>
+            <div class="controls-panel">
+                <div class="coins-box">🪙 <span id="coins-count">0</span></div>
+                <button class="ui-btn" id="btn-recipes">📖 Книга рецептов</button>
+            </div>
+        </header>
+
+        <!-- Основное пространство кухни -->
+        <main class="kitchen-scene">
+            <!-- Задняя стена, окно и навесные шкафы -->
+            <div class="wall-area">
+                <!-- Шкафчик со специями -->
+                <div class="cabinet spices-cabinet" id="zone-spices" title="Открыть специи">
+                    <div class="cabinet-door">
+                        <span>Специи</span>
+                        <div class="handle"></div>
+                    </div>
+                </div>
+
+                <!-- Уютное окно с солнцем -->
+                <div class="window-frame">
+                    <div class="window-sky">
+                        <div class="sun-glow"></div>
+                        <div class="cloud cloud-1"></div>
+                        <div class="cloud cloud-2"></div>
+                        <div class="tree-foliage"></div>
+                    </div>
+                    <div class="window-sill">
+                        <div class="plant-pot">🌿</div>
+                    </div>
+                </div>
+
+                <!-- Шкафчик с посудой -->
+                <div class="cabinet dishes-cabinet" id="zone-dishes" title="Взять посуду">
+                    <div class="cabinet-door">
+                        <span>Посуда</span>
+                        <div class="handle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Нижняя зона: Холодильник, Столешница, Плита, Раковина -->
+            <div class="counter-area">
+                <!-- Холодильник -->
+                <div class="fridge" id="zone-fridge" title="Открыть холодильник">
+                    <div class="fridge-top">
+                        <div class="fridge-handle"></div>
+                        <span class="fridge-label">Холодильник</span>
+                    </div>
+                    <div class="fridge-bottom">
+                        <div class="fridge-handle"></div>
+                    </div>
+                </div>
+
+                <!-- Рабочая столешница -->
+                <div class="countertop">
+                    <!-- Зона нарезки -->
+                    <div class="work-station" id="station-board" data-zone="board">
+                        <span class="zone-hint">Доска (клик — нарезать)</span>
+                        <div class="cutting-board" id="cutting-board"></div>
+                    </div>
+
+                    <!-- Зона сборки и подачи -->
+                    <div class="work-station" id="station-plate" data-zone="plate">
+                        <span class="zone-hint">Тарелка подачи</span>
+                        <div class="serving-plate" id="serving-plate"></div>
+                        <button class="serve-btn hidden" id="btn-serve">Подать блюдо ✨</button>
+                    </div>
+
+                    <!-- Плита и духовка -->
+                    <div class="stove-unit">
+                        <div class="stove-top" id="station-stove" data-zone="stove">
+                            <span class="zone-hint">Плита</span>
+                            <div class="burner" id="burner">
+                                <div class="fire-ring" id="fire-ring"></div>
+                                <div class="frying-pan" id="frying-pan">
+                                    <div class="pan-contents" id="pan-contents"></div>
+                                    <div class="steam-container" id="steam-container"></div>
+                                </div>
+                            </div>
+                            <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить огонь">🔥</button>
+                        </div>
+                        <div class="oven-door" id="zone-oven" title="Духовка">
+                            <div class="oven-window"></div>
+                        </div>
+                    </div>
+
+                    <!-- Раковина -->
+                    <div class="sink-unit" id="station-sink" data-zone="sink" title="Сбросить/помыть">
+                        <div class="faucet"></div>
+                        <div class="sink-basin">
+                            <span class="zone-hint">Раковина (сброс)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Выдвижная панель (Холодильник / Специи / Посуда) -->
+        <aside class="drawer-modal hidden" id="storage-drawer">
+            <div class="drawer-header">
+                <h2 id="drawer-title">Холодильник</h2>
+                <button class="close-btn" id="btn-close-drawer">✕</button>
+            </div>
+            <p class="drawer-tip">Перетащи ингредиент на доску, сковороду или тарелку</p>
+            <div class="items-grid" id="drawer-items"></div>
+        </aside>
+
+        <!-- Модальное окно: Книга рецептов -->
+        <div class="modal-backdrop hidden" id="recipes-modal">
+            <div class="recipe-book">
+                <div class="book-header">
+                    <h2>📖 Книга домашних рецептов</h2>
+                    <button class="close-btn" id="btn-close-recipes">✕</button>
+                </div>
+                <div class="recipes-list" id="recipes-list"></div>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div class="toast-message hidden" id="toast"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
