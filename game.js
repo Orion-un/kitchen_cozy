@@ -587,8 +587,8 @@ function spawnSteam() {
     const container = document.getElementById('steam-container');
     const bubble = document.createElement('div');
     bubble.className = 'steam-bubble';
-    bubble.style.left = (14 + Math.random() * 34) + 'px';
-    bubble.style.top = '12px';
+    bubble.style.left = (12 + Math.random() * 28) + 'px';
+    bubble.style.top = '8px';
     container.appendChild(bubble);
     setTimeout(() => bubble.remove(), 1400);
 }
