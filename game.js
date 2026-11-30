@@ -13,6 +13,18 @@ const VECTOR_SPRITES = {
     salt: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="21" y="20" width="22" height="30" rx="5" fill="#f8f9fa" stroke="#495057" stroke-width="2.5"/><rect x="23" y="14" width="18" height="7" rx="2" fill="#ced4da" stroke="#495057" stroke-width="2"/><circle cx="28" cy="17" r="1.2" fill="#495057"/><circle cx="32" cy="17" r="1.2" fill="#495057"/><circle cx="36" cy="17" r="1.2" fill="#495057"/></svg>`
 };
 
+// Позиции сборки каждого ингредиента в единую композицию на тарелке (tx, ty, rot, zIndex)
+const PLATE_LAYER_LAYOUTS = {
+    bread:  { tx: -12, ty: 8,   rot: -8,  z: 2 },
+    dough:  { tx: 0,   ty: 6,   rot: 0,   z: 2 },
+    bacon:  { tx: 10,  ty: 7,   rot: 10,  z: 3 },
+    egg:    { tx: 0,   ty: -3,  rot: -3,  z: 4 },
+    tomato: { tx: -11, ty: 4,   rot: -12, z: 4 },
+    cheese: { tx: 11,  ty: -2,  rot: 12,  z: 5 },
+    herbs:  { tx: 0,   ty: -12, rot: 8,   z: 6 },
+    salt:   { tx: 13,  ty: -10, rot: 15,  z: 6 }
+};
+
 function getIngredientVisual(key) {
     return VECTOR_SPRITES[key] || VECTOR_SPRITES.egg;
 }
@@ -454,7 +466,7 @@ function openDrawer(category, title) {
     drawer.classList.remove('hidden');
 }
 
-// --- 8. Отрисовка зон без лишнего дергания ---
+// --- 8. Отрисовка зон и сборка блюда на тарелке ---
 function resolveIconKey(itemObj) {
     if (itemObj.id === 'egg' && itemObj.state === 'cooked') return 'egg_cooked';
     if (itemObj.id === 'tomato' && itemObj.state === 'chopped') return 'tomato_chopped';
@@ -507,6 +519,31 @@ function createFoodElement(itemObj, sourceZone) {
     return el;
 }
 
+function createPlateLayerElement(itemObj, index) {
+    const el = document.createElement('div');
+    const freshClass = itemObj._isFresh ? ' fresh-layer' : '';
+    itemObj._isFresh = false;
+
+    const baseLayout = PLATE_LAYER_LAYOUTS[itemObj.id] || { tx: 0, ty: 0, rot: 0, z: 3 };
+    const spreadOffset = (index % 3 - 1) * 5;
+    const tx = baseLayout.tx + spreadOffset;
+    const ty = baseLayout.ty;
+    const rot = baseLayout.rot;
+
+    el.className = `plate-layer ${itemObj.state}${freshClass}`;
+    el.style.setProperty('--tx', `${tx}px`);
+    el.style.setProperty('--ty', `${ty}px`);
+    el.style.setProperty('--rot', `${rot}deg`);
+    el.style.transform = `translate(${tx}px, ${ty}px) rotate(${rot}deg)`;
+    el.style.zIndex = String(baseLayout.z + index);
+
+    const iconKey = resolveIconKey(itemObj);
+    el.innerHTML = getIngredientVisual(iconKey);
+
+    attachPointerDrag(el, { source: 'plate', item: itemObj }, iconKey);
+    return el;
+}
+
 function renderBoard() {
     const boardEl = document.getElementById('cutting-board');
     boardEl.innerHTML = '';
@@ -531,9 +568,11 @@ function renderOven() {
 }
 
 function renderPlate() {
-    const plateEl = document.getElementById('serving-plate');
-    plateEl.innerHTML = '';
-    state.plateItems.forEach(item => plateEl.appendChild(createFoodElement(item, 'plate')));
+    const assemblyEl = document.getElementById('plate-dish-assembly');
+    assemblyEl.innerHTML = '';
+    state.plateItems.forEach((item, idx) => {
+        assemblyEl.appendChild(createPlateLayerElement(item, idx));
+    });
 
     const serveBtn = document.getElementById('btn-serve');
     if (state.plateItems.length > 0) serveBtn.classList.remove('hidden');
