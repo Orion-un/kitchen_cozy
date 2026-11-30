@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pelican Home Cafe — Уютная кухня</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <div id="game-container" class="time-morning">
@@ -36,7 +36,7 @@
                         <span id="clock-time">08:00</span>
                     </div>
                     <div class="energy-bar-wrap" title="Энергия">
-                        <span>⚡</span>
+                        <span class="hud-icon">⚡</span>
                         <div class="energy-bar">
                             <div class="energy-fill" id="energy-fill"></div>
                         </div>
@@ -45,7 +45,7 @@
                 </div>
 
                 <div class="controls-panel">
-                    <div class="coins-box sd-box">🪙 <span id="coins-count">0</span>g</div>
+                    <div class="coins-box sd-box"><span class="hud-icon">🪙</span> <span id="coins-count">0</span>g</div>
                     <button class="ui-btn time-btn" id="btn-time" title="Переключить время суток">☀️ Утро</button>
                     <button class="ui-btn sound-btn" id="btn-sound" title="Звук вкл/выкл">🔊</button>
                     <button class="ui-btn" id="btn-recipes">📖 Рецепты</button>
@@ -55,18 +55,32 @@
 
         <!-- Цельная сцена уютной кухни -->
         <main class="kitchen-scene">
-            <!-- Верхняя часть: картины, длинное окно, растения, баночки и шкафчики -->
+            <!-- Верхняя часть стены: верхняя полка, картины, длинное окно, шкафчики -->
             <section class="wall-area">
+                <!-- Верхняя мини-полочка с книгами и баночками -->
+                <div class="upper-shelf-wrap">
+                    <div class="upper-books" title="Кулинарные блокноты">📕📗📘</div>
+                    <div class="upper-jars">
+                        <div class="jar jar-flour" title="Мука"></div>
+                        <div class="jar jar-sugar" title="Сахар"></div>
+                        <div class="jar jar-tea" title="Чай"></div>
+                    </div>
+                    <div class="upper-shelf-plank"></div>
+                </div>
+
                 <!-- Подвесное кашпо слева -->
                 <div class="hanging-plant" id="hanging-plant" title="Подвесное растение">🪴</div>
 
                 <!-- Картины над окном -->
                 <div class="wall-art-row">
-                    <div class="wall-frame frame-landscape" title="Картина с холмами">
+                    <div class="wall-frame frame-landscape" title="Холмы долины">
                         <div class="art-canvas art-hills"></div>
                     </div>
-                    <div class="wall-frame frame-mug" title="Уютный кофейный эскиз">
+                    <div class="wall-frame frame-mug" title="Утренний кофе">
                         <div class="art-canvas art-mug">☕</div>
+                    </div>
+                    <div class="wall-frame frame-pie" title="Домашний пирог">
+                        <div class="art-canvas art-pie">🥧</div>
                     </div>
                 </div>
 
@@ -94,7 +108,7 @@
                     </div>
                     <div class="window-sill">
                         <div class="plant-pot" id="window-plant" title="Цветок на подоконнике">🌿</div>
-                        <div class="sill-herb" title="Базилик">🌱</div>
+                        <div class="sill-herb" title="Свежая зелень">🌱</div>
                     </div>
                 </div>
 
@@ -106,19 +120,17 @@
                     </div>
                 </div>
 
-                <!-- Полка с баночками, утварью и чайником -->
+                <!-- Основная полка с утварью, чайником и растениями -->
                 <div class="wall-shelf">
-                    <div class="shelf-jars">
-                        <div class="jar jar-flour" title="Мука"></div>
-                        <div class="jar jar-sugar" title="Сахар"></div>
-                        <div class="jar jar-tea" title="Травяной чай"></div>
+                    <div class="shelf-decor-row">
+                        <div class="shelf-plant-left" title="Папоротник">🌿</div>
+                        <div class="utensil-holder" id="utensil-holder" title="Кухонная утварь">🥄🍴</div>
+                        <div class="cozy-kettle" id="cozy-kettle" title="Нажми на чайник">
+                            <span class="kettle-emoji">🫖</span>
+                            <div class="kettle-steam" id="kettle-steam"></div>
+                        </div>
+                        <div class="shelf-plant" title="Кактус на полке">🌵</div>
                     </div>
-                    <div class="utensil-holder" id="utensil-holder" title="Кухонная утварь">🥄🍴</div>
-                    <div class="cozy-kettle" id="cozy-kettle" title="Нажми на чайник">
-                        <span class="kettle-emoji">🫖</span>
-                        <div class="kettle-steam" id="kettle-steam"></div>
-                    </div>
-                    <div class="shelf-plant" title="Суккулент на полке">🌵</div>
                 </div>
             </section>
 
@@ -153,11 +165,17 @@
                     <div class="stove-unit">
                         <div class="stove-top" id="station-stove" data-zone="stove">
                             <span class="zone-hint">Плита</span>
-                            <div class="burner" id="burner">
-                                <div class="fire-ring" id="fire-ring"></div>
-                                <div class="frying-pan" id="frying-pan">
-                                    <div class="pan-contents" id="pan-contents"></div>
-                                    <div class="steam-container" id="steam-container"></div>
+                            <div class="burners-row">
+                                <div class="burner" id="burner">
+                                    <div class="fire-ring" id="fire-ring"></div>
+                                    <div class="frying-pan" id="frying-pan">
+                                        <div class="pan-handle"></div>
+                                        <div class="pan-contents" id="pan-contents"></div>
+                                        <div class="steam-container" id="steam-container"></div>
+                                    </div>
+                                </div>
+                                <div class="burner burner-secondary">
+                                    <div class="grate-lines"></div>
                                 </div>
                             </div>
                             <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить конфорку">🔥</button>
@@ -211,6 +229,6 @@
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=10"></script>
+    <script src="game.js?v=11"></script>
 </body>
 </html>
