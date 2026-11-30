@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cozy Home Cafe — Домашняя кухня</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div id="game-container">
-        <!-- Слой солнечного света и пылинок -->
+        <!-- Слой живого солнечного света и пылинок -->
         <div class="sunlight-overlay"></div>
+        <div class="sun-rays"></div>
         <div class="dust-particles" id="dust-container"></div>
 
-        <!-- Верхняя панель: Заказы и Книга рецептов -->
+        <!-- Верхняя панель: Заказы, звук и Книга рецептов -->
         <header class="top-bar">
             <div class="orders-panel" id="orders-panel">
                 <div class="order-card" id="current-order">
@@ -23,6 +24,7 @@
             </div>
             <div class="controls-panel">
                 <div class="coins-box">🪙 <span id="coins-count">0</span></div>
+                <button class="ui-btn sound-btn" id="btn-sound" title="Звук вкл/выкл">🔊</button>
                 <button class="ui-btn" id="btn-recipes">📖 Рецепты</button>
             </div>
         </header>
@@ -48,7 +50,7 @@
                         <div class="tree-foliage"></div>
                     </div>
                     <div class="window-sill">
-                        <div class="plant-pot">🌿</div>
+                        <div class="plant-pot" id="window-plant">🌿</div>
                     </div>
                 </div>
 
@@ -78,8 +80,9 @@
                 <div class="countertop">
                     <!-- Зона нарезки -->
                     <div class="work-station" id="station-board" data-zone="board">
-                        <span class="zone-hint">Доска (клик — нарезать)</span>
+                        <span class="zone-hint">Доска (тап — нарезать)</span>
                         <div class="cutting-board" id="cutting-board"></div>
+                        <div class="fx-layer" id="board-fx"></div>
                     </div>
 
                     <!-- Зона сборки и подачи -->
@@ -103,7 +106,9 @@
                             <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить огонь">🔥</button>
                         </div>
                         <div class="oven-door" id="zone-oven" title="Духовка">
-                            <div class="oven-window"></div>
+                            <div class="oven-window">
+                                <div class="oven-warmth"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -139,13 +144,13 @@
             </div>
         </div>
 
-        <!-- Плавающий элемент при перетаскивании на мобильных/ПК -->
+        <!-- Плавающий призрак при перетаскивании -->
         <div class="drag-ghost hidden" id="drag-ghost"></div>
 
         <!-- Уведомления -->
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js"></script>
+    <script src="game.js?v=5"></script>
 </body>
 </html>
