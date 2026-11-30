@@ -4,26 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cozy Home Cafe — Домашняя кухня</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
-    <div id="game-container">
-        <!-- Слой живого солнечного света и пылинок -->
+    <div id="game-container" class="time-morning">
+        <!-- Слой живого солнечного света, лучей и пылинок -->
         <div class="sunlight-overlay"></div>
         <div class="sun-rays"></div>
         <div class="dust-particles" id="dust-container"></div>
 
-        <!-- Верхняя панель: Заказы, звук и Книга рецептов -->
+        <!-- Верхняя панель: Посетитель/Заказ, Время суток, Звук и Книга рецептов -->
         <header class="top-bar">
             <div class="orders-panel" id="orders-panel">
                 <div class="order-card" id="current-order">
-                    <span class="order-badge">Новый заказ</span>
-                    <h3 id="order-title">Завтрак с глазуньей</h3>
-                    <p id="order-desc">Тарелка: жареное яйцо, жареный бекон, тост, зелень</p>
+                    <div class="guest-row">
+                        <div class="guest-avatar" id="guest-avatar">🐱</div>
+                        <div class="guest-meta">
+                            <span class="order-badge" id="order-badge">Гость в кафе</span>
+                            <h3 id="order-title">Завтрак с глазуньей</h3>
+                        </div>
+                    </div>
+                    <p class="guest-quote" id="guest-quote">«Мурр, солнышко греет, хочется чего-нибудь тёплого...»</p>
+                    <p class="order-req" id="order-desc">Тарелка: жареное яйцо, жареный бекон, тост, зелень</p>
                 </div>
             </div>
             <div class="controls-panel">
                 <div class="coins-box">🪙 <span id="coins-count">0</span></div>
+                <button class="ui-btn time-btn" id="btn-time" title="Сменить время суток">☀️ Утро</button>
                 <button class="ui-btn sound-btn" id="btn-sound" title="Звук вкл/выкл">🔊</button>
                 <button class="ui-btn" id="btn-recipes">📖 Рецепты</button>
             </div>
@@ -41,10 +48,11 @@
                     </div>
                 </div>
 
-                <!-- Уютное окно с солнцем -->
+                <!-- Уютное окно с солнцем / закатом / звёздами -->
                 <div class="window-frame">
                     <div class="window-sky">
                         <div class="sun-glow"></div>
+                        <div class="moon-glow"></div>
                         <div class="cloud cloud-1"></div>
                         <div class="cloud cloud-2"></div>
                         <div class="tree-foliage"></div>
@@ -63,7 +71,7 @@
                 </div>
             </div>
 
-            <!-- Нижняя зона: Холодильник, Столешница, Плита, Раковина -->
+            <!-- Нижняя зона: Холодильник, Столешница, Плита и Духовка, Раковина -->
             <div class="counter-area">
                 <!-- Холодильник -->
                 <div class="fridge" id="zone-fridge" title="Открыть холодильник">
@@ -89,10 +97,10 @@
                     <div class="work-station" id="station-plate" data-zone="plate">
                         <span class="zone-hint">Тарелка подачи</span>
                         <div class="serving-plate" id="serving-plate"></div>
-                        <button class="serve-btn hidden" id="btn-serve">Подать блюдо ✨</button>
+                        <button class="serve-btn hidden" id="btn-serve">Подать гостю ✨</button>
                     </div>
 
-                    <!-- Плита и духовка -->
+                    <!-- Плита и Духовка -->
                     <div class="stove-unit">
                         <div class="stove-top" id="station-stove" data-zone="stove">
                             <span class="zone-hint">Плита</span>
@@ -103,12 +111,15 @@
                                     <div class="steam-container" id="steam-container"></div>
                                 </div>
                             </div>
-                            <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить огонь">🔥</button>
+                            <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить конфорку">🔥</button>
                         </div>
-                        <div class="oven-door" id="zone-oven" title="Духовка">
-                            <div class="oven-window">
-                                <div class="oven-warmth"></div>
+
+                        <div class="oven-door" id="station-oven" data-zone="oven" title="Перетащи тесто/продукт сюда">
+                            <div class="oven-window" id="oven-window">
+                                <div class="oven-warmth" id="oven-warmth"></div>
+                                <div class="oven-contents" id="oven-contents"></div>
                             </div>
+                            <button class="oven-knob" id="btn-oven-toggle" title="Включить/выключить духовку">♨️</button>
                         </div>
                     </div>
 
@@ -123,13 +134,13 @@
             </div>
         </main>
 
-        <!-- Выдвижная панель (Холодильник / Специи / Посуда) -->
+        <!-- Выдвижная панель (Холодильник / Специи) -->
         <aside class="drawer-modal hidden" id="storage-drawer">
             <div class="drawer-header">
                 <h2 id="drawer-title">Холодильник</h2>
                 <button class="close-btn" id="btn-close-drawer">✕</button>
             </div>
-            <p class="drawer-tip">Перетащи продукт на доску, сковороду или тарелку</p>
+            <p class="drawer-tip">Перетащи продукт на доску, сковороду, в духовку или на тарелку</p>
             <div class="items-grid" id="drawer-items"></div>
         </aside>
 
@@ -151,6 +162,6 @@
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=5"></script>
+    <script src="game.js?v=6"></script>
 </body>
 </html>
