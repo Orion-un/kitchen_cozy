@@ -27,7 +27,50 @@ function getIngredientVisual(key) {
     return `<img src="${imgSrc}" alt="${key}" class="sprite-img" onerror="this.outerHTML=${JSON.stringify(fallback)}">`;
 }
 
-// --- 2. База данных продуктов и рецептов ---
+// --- 2. Мягкий звук через Web Audio API (без внешних файлов) ---
+const soundFX = {
+    enabled: true,
+    ctx: null,
+    ensureCtx() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+    },
+    playTone(freq, duration, type = 'sine', volume = 0.06, slideTo = null) {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + duration);
+        }
+        gain.gain.setValueAtTime(volume, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+    },
+    pop() { this.playTone(360, 0.08, 'sine', 0.05, 520); },
+    drop() { this.playTone(220, 0.11, 'triangle', 0.06, 150); },
+    chop() { this.playTone(680, 0.06, 'square', 0.03, 240); },
+    sizzle() { this.playTone(190, 0.07, 'sawtooth', 0.015, 250); },
+    success() {
+        this.playTone(523.25, 0.14, 'triangle', 0.06);
+        setTimeout(() => this.playTone(659.25, 0.14, 'triangle', 0.06), 110);
+        setTimeout(() => this.playTone(783.99, 0.25, 'triangle', 0.07), 220);
+    }
+};
+
+// --- 3. База данных продуктов и рецептов ---
 const ITEMS_DB = {
     egg: { id: 'egg', name: 'Яйцо', category: 'fridge', cookable: true, choppable: false },
     bacon: { id: 'bacon', name: 'Бекон', category: 'fridge', cookable: true, choppable: false },
@@ -63,11 +106,11 @@ const RECIPES = [
             { id: 'cheese', state: 'raw' },
             { id: 'herbs', state: 'raw' }
         ],
-        steps: '1. Поджарь хлеб на сковороде. 2. Нарежь помидор на доске (кликни по нему). 3. Собери всё на тарелке с сыром и зеленью.'
+        steps: '1. Поджарь хлеб на сковороде. 2. Нарежь помидор на доске (тапни по нему). 3. Собери всё на тарелке с сыром и зеленью.'
     }
 ];
 
-// --- 3. Состояние игры ---
+// --- 4. Состояние игры ---
 const state = {
     coins: 0,
     currentOrderIndex: 0,
@@ -79,7 +122,7 @@ const state = {
     isPointerDragging: false
 };
 
-// --- 4. Инициализация ---
+// --- 5. Инициализация ---
 function initGame() {
     createDustParticles();
     renderOrder();
@@ -90,12 +133,12 @@ function initGame() {
 
 function createDustParticles() {
     const container = document.getElementById('dust-container');
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
         const dust = document.createElement('div');
         dust.className = 'dust';
         dust.style.left = Math.random() * 75 + '%';
         dust.style.top = Math.random() * 75 + '%';
-        dust.style.animationDelay = (Math.random() * 6) + 's';
+        dust.style.animationDelay = (Math.random() * 7) + 's';
         container.appendChild(dust);
     }
 }
@@ -108,7 +151,32 @@ function showToast(text) {
     toast.timer = setTimeout(() => toast.classList.add('hidden'), 2600);
 }
 
-// --- 5. Перетаскивание мышью и пальцем (Pointer Events) ---
+function bounceStation(stationId) {
+    const el = document.getElementById(stationId);
+    if (!el) return;
+    el.classList.remove('bounce');
+    void el.offsetWidth;
+    el.classList.add('bounce');
+}
+
+function spawnChopSparks() {
+    const fx = document.getElementById('board-fx');
+    if (!fx) return;
+    for (let i = 0; i < 7; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'chop-spark';
+        const angle = (Math.PI * 2 * i) / 7;
+        const dist = 20 + Math.random() * 18;
+        spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--dy', Math.sin(angle) * dist - 10 + 'px');
+        spark.style.left = '50%';
+        spark.style.top = '50%';
+        fx.appendChild(spark);
+        setTimeout(() => spark.remove(), 550);
+    }
+}
+
+// --- 6. Перетаскивание мышью и пальцем (Pointer Events) ---
 function attachPointerDrag(el, payload, iconKeyForGhost) {
     let startX = 0;
     let startY = 0;
@@ -121,6 +189,7 @@ function attachPointerDrag(el, payload, iconKeyForGhost) {
         moved = false;
         state.draggedData = payload;
         state.isPointerDragging = true;
+        soundFX.pop();
 
         const ghost = document.getElementById('drag-ghost');
         ghost.innerHTML = getIngredientVisual(iconKeyForGhost);
@@ -199,14 +268,28 @@ function applyDropToZone(targetZone) {
     if (source === 'plate') state.plateItems = state.plateItems.filter(i => i !== item);
 
     if (targetZone === 'board') {
-        if (state.boardItem) showToast('На доске уже лежит продукт!');
-        else state.boardItem = item;
+        if (state.boardItem) {
+            showToast('На доске уже лежит продукт!');
+        } else {
+            state.boardItem = item;
+            soundFX.drop();
+            bounceStation('station-board');
+        }
     } else if (targetZone === 'stove') {
-        if (state.panItem) showToast('Сковорода уже занята!');
-        else state.panItem = item;
+        if (state.panItem) {
+            showToast('Сковорода уже занята!');
+        } else {
+            state.panItem = item;
+            soundFX.drop();
+            bounceStation('station-stove');
+        }
     } else if (targetZone === 'plate') {
         state.plateItems.push(item);
+        soundFX.drop();
+        bounceStation('station-plate');
     } else if (targetZone === 'sink') {
+        soundFX.chop();
+        bounceStation('station-sink');
         showToast('💧 Продукт выброшен в раковину');
     }
 
@@ -217,6 +300,9 @@ function handleBoardChop(itemObj) {
     const meta = ITEMS_DB[itemObj.id];
     if (meta.choppable && itemObj.state === 'raw') {
         itemObj.state = 'chopped';
+        soundFX.chop();
+        spawnChopSparks();
+        bounceStation('station-board');
         showToast(`🔪 ${itemObj.name} аккуратно нарезан!`);
         renderStations();
     } else {
@@ -224,8 +310,9 @@ function handleBoardChop(itemObj) {
     }
 }
 
-// --- 6. Шкафчики и холодильник ---
+// --- 7. Шкафчики и холодильник ---
 function openDrawer(category, title) {
+    soundFX.pop();
     const drawer = document.getElementById('storage-drawer');
     const grid = document.getElementById('drawer-items');
     document.getElementById('drawer-title').textContent = title;
@@ -249,7 +336,7 @@ function openDrawer(category, title) {
     drawer.classList.remove('hidden');
 }
 
-// --- 7. Отрисовка зон ---
+// --- 8. Отрисовка зон ---
 function createFoodElement(itemObj, sourceZone) {
     const el = document.createElement('div');
     el.className = `food-item ${itemObj.state}`;
@@ -297,6 +384,9 @@ function renderStations() {
         panEl.appendChild(createFoodElement(state.panItem, 'stove'));
     }
 
+    const panFrame = document.getElementById('frying-pan');
+    panFrame.classList.toggle('sizzling', Boolean(state.stoveOn && state.panItem && ITEMS_DB[state.panItem.id].cookable));
+
     const plateEl = document.getElementById('serving-plate');
     plateEl.innerHTML = '';
     state.plateItems.forEach(item => {
@@ -311,7 +401,9 @@ function renderStations() {
     }
 }
 
-// --- 8. Готовка и пар ---
+// --- 9. Готовка и пар ---
+let sizzleTick = 0;
+
 function cookingLoop() {
     if (!state.stoveOn || !state.panItem) return;
 
@@ -319,9 +411,15 @@ function cookingLoop() {
     if (!meta.cookable) return;
 
     state.panItem.cookProgress += 6;
+    sizzleTick++;
+
+    if (sizzleTick % 3 === 0) {
+        soundFX.sizzle();
+    }
 
     if (state.panItem.cookProgress >= 100 && state.panItem.state === 'raw') {
         state.panItem.state = 'cooked';
+        soundFX.pop();
         showToast(`🍳 ${state.panItem.name} готово! Пора снимать со сковороды.`);
     } else if (state.panItem.cookProgress >= 175 && state.panItem.state === 'cooked') {
         state.panItem.state = 'burnt';
@@ -336,17 +434,21 @@ function spawnSteam() {
     const container = document.getElementById('steam-container');
     const bubble = document.createElement('div');
     bubble.className = 'steam-bubble';
-    bubble.style.left = (20 + Math.random() * 35) + 'px';
-    bubble.style.top = '15px';
+    bubble.style.left = (16 + Math.random() * 40) + 'px';
+    bubble.style.top = '14px';
     container.appendChild(bubble);
     setTimeout(() => bubble.remove(), 1400);
 }
 
-// --- 9. Заказы и рецепты ---
+// --- 10. Заказы и рецепты ---
 function renderOrder() {
     const order = RECIPES[state.currentOrderIndex];
+    const card = document.getElementById('current-order');
     document.getElementById('order-title').textContent = order.title;
     document.getElementById('order-desc').textContent = order.desc;
+    card.classList.remove('pop');
+    void card.offsetWidth;
+    card.classList.add('pop');
 }
 
 function checkOrder() {
@@ -363,6 +465,7 @@ function checkOrder() {
     if (isMatch) {
         state.coins += order.reward;
         document.getElementById('coins-count').textContent = state.coins;
+        soundFX.success();
         showToast(`🎉 Заказ выполнен! +${order.reward} монет`);
         state.plateItems = [];
         state.currentOrderIndex = (state.currentOrderIndex + 1) % RECIPES.length;
@@ -383,20 +486,42 @@ function renderRecipeBook() {
     `).join('');
 }
 
-// --- 10. События ---
+// --- 11. События ---
 function setupEventListeners() {
     document.getElementById('zone-fridge').addEventListener('click', () => openDrawer('fridge', '❄️ Холодильник'));
     document.getElementById('zone-spices').addEventListener('click', () => openDrawer('spices', '🌿 Шкафчик со специями'));
-    document.getElementById('zone-dishes').addEventListener('click', () => showToast('🍽️ Вся необходимая посуда уже расставлена на столе!'));
+    document.getElementById('zone-dishes').addEventListener('click', () => {
+        soundFX.pop();
+        showToast('🍽️ Вся необходимая посуда уже расставлена на столе!');
+    });
+    document.getElementById('window-plant').addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundFX.pop();
+        showToast('🌿 Растение радо солнечному утру!');
+    });
     document.getElementById('btn-close-drawer').addEventListener('click', () => document.getElementById('storage-drawer').classList.add('hidden'));
 
-    document.getElementById('btn-recipes').addEventListener('click', () => document.getElementById('recipes-modal').classList.remove('hidden'));
+    document.getElementById('btn-recipes').addEventListener('click', () => {
+        soundFX.pop();
+        document.getElementById('recipes-modal').classList.remove('hidden');
+    });
     document.getElementById('btn-close-recipes').addEventListener('click', () => document.getElementById('recipes-modal').classList.add('hidden'));
 
-    document.getElementById('btn-stove-toggle').addEventListener('click', () => {
+    const knob = document.getElementById('btn-stove-toggle');
+    knob.addEventListener('click', () => {
         state.stoveOn = !state.stoveOn;
+        knob.classList.toggle('on', state.stoveOn);
         document.getElementById('fire-ring').classList.toggle('active', state.stoveOn);
+        soundFX.pop();
         showToast(state.stoveOn ? '🔥 Конфорка включена' : 'Конфорка выключена');
+    });
+
+    const soundBtn = document.getElementById('btn-sound');
+    soundBtn.addEventListener('click', () => {
+        soundFX.enabled = !soundFX.enabled;
+        soundBtn.classList.toggle('muted', !soundFX.enabled);
+        soundBtn.textContent = soundFX.enabled ? '🔊' : '🔇';
+        showToast(soundFX.enabled ? '🔊 Звуки включены' : '🔇 Звуки выключены');
     });
 
     document.getElementById('btn-serve').addEventListener('click', checkOrder);
