@@ -9,15 +9,15 @@ const IMAGE_ASSETS = {
 };
 
 const FALLBACK_SVG = {
-    egg: `<svg viewBox="0 0 64 64" width="42" height="42"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#c9a679" stroke-width="3"/></svg>`,
-    egg_cooked: `<svg viewBox="0 0 64 64" width="46" height="46"><path d="M14,34 C10,22 24,12 36,15 C48,18 55,28 50,40 C45,52 20,50 14,34 Z" fill="#ffffff" stroke="#e0dcd3" stroke-width="2"/><circle cx="33" cy="33" r="9" fill="#ffb703"/></svg>`,
-    bacon: `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M12,22 Q24,14 32,22 T52,22 L52,42 Q40,50 32,42 T12,42 Z" fill="#d9534f" stroke="#a94442" stroke-width="2"/><path d="M12,29 Q24,21 32,29 T52,29" fill="none" stroke="#f9dcc4" stroke-width="4"/></svg>`,
-    bread: `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M14,24 C14,14 50,14 50,24 L48,48 C48,51 16,51 16,48 Z" fill="#e6b87d" stroke="#9c6635" stroke-width="3"/></svg>`,
-    tomato: `<svg viewBox="0 0 64 64" width="42" height="42"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/><path d="M32,17 L26,23 M32,17 L38,23 M32,17 L32,25" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round"/></svg>`,
-    tomato_chopped: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="23" cy="36" r="12" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/><circle cx="41" cy="32" r="12" fill="#ff758f" stroke="#9e2a2b" stroke-width="2"/></svg>`,
-    cheese: `<svg viewBox="0 0 64 64" width="42" height="42"><polygon points="12,44 52,44 44,20" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/><circle cx="34" cy="36" r="3" fill="#e09f3e"/><circle cx="42" cy="39" r="2" fill="#e09f3e"/></svg>`,
-    herbs: `<svg viewBox="0 0 64 64" width="40" height="40"><path d="M20,44 Q32,20 44,18 Q36,36 20,44 Z" fill="#52b788"/><path d="M16,36 Q26,22 36,24 Q28,36 16,36 Z" fill="#40916c"/></svg>`,
-    salt: `<svg viewBox="0 0 64 64" width="40" height="40"><rect x="22" y="22" width="20" height="28" rx="4" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/><rect x="24" y="16" width="16" height="6" rx="2" fill="#6c757d"/></svg>`
+    egg: `<svg viewBox="0 0 64 64" width="40" height="40"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#c9a679" stroke-width="3"/></svg>`,
+    egg_cooked: `<svg viewBox="0 0 64 64" width="42" height="42"><path d="M14,34 C10,22 24,12 36,15 C48,18 55,28 50,40 C45,52 20,50 14,34 Z" fill="#ffffff" stroke="#e0dcd3" stroke-width="2"/><circle cx="33" cy="33" r="9" fill="#ffb703"/></svg>`,
+    bacon: `<svg viewBox="0 0 64 64" width="40" height="40"><path d="M12,22 Q24,14 32,22 T52,22 L52,42 Q40,50 32,42 T12,42 Z" fill="#d9534f" stroke="#a94442" stroke-width="2"/></svg>`,
+    bread: `<svg viewBox="0 0 64 64" width="40" height="40"><path d="M14,24 C14,14 50,14 50,24 L48,48 C48,51 16,51 16,48 Z" fill="#e6b87d" stroke="#9c6635" stroke-width="3"/></svg>`,
+    tomato: `<svg viewBox="0 0 64 64" width="40" height="40"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/></svg>`,
+    tomato_chopped: `<svg viewBox="0 0 64 64" width="40" height="40"><circle cx="23" cy="36" r="12" fill="#e63946"/><circle cx="41" cy="32" r="12" fill="#ff758f"/></svg>`,
+    cheese: `<svg viewBox="0 0 64 64" width="40" height="40"><polygon points="12,44 52,44 44,20" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/></svg>`,
+    herbs: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M20,44 Q32,20 44,18 Q36,36 20,44 Z" fill="#52b788"/></svg>`,
+    salt: `<svg viewBox="0 0 64 64" width="38" height="38"><rect x="22" y="22" width="20" height="28" rx="4" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/></svg>`
 };
 
 function getIngredientVisual(key) {
@@ -50,7 +50,7 @@ const RECIPES = [
             { id: 'bread', state: 'cooked' },
             { id: 'herbs', state: 'raw' }
         ],
-        steps: '1. Пожарь яйцо, бекон и хлеб на сковороде. 2. Переложи на тарелку и добавь свежую зелень из шкафчика специй.'
+        steps: '1. Пожарь яйцо, бекон и хлеб на сковороде. 2. Переложи на тарелку и добавь зелень из шкафчика специй.'
     },
     {
         id: 'bruschetta',
@@ -75,10 +75,11 @@ const state = {
     boardItem: null,
     panItem: null,
     plateItems: [],
-    draggedData: null
+    draggedData: null,
+    isPointerDragging: false
 };
 
-// --- 4. Инициализация интерфейса и атмосферы ---
+// --- 4. Инициализация ---
 function initGame() {
     createDustParticles();
     renderOrder();
@@ -89,10 +90,10 @@ function initGame() {
 
 function createDustParticles() {
     const container = document.getElementById('dust-container');
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 16; i++) {
         const dust = document.createElement('div');
         dust.className = 'dust';
-        dust.style.left = Math.random() * 65 + '%';
+        dust.style.left = Math.random() * 75 + '%';
         dust.style.top = Math.random() * 75 + '%';
         dust.style.animationDelay = (Math.random() * 6) + 's';
         container.appendChild(dust);
@@ -107,7 +108,123 @@ function showToast(text) {
     toast.timer = setTimeout(() => toast.classList.add('hidden'), 2600);
 }
 
-// --- 5. Управление шкафчиками и холодильником ---
+// --- 5. Перетаскивание мышью и пальцем (Pointer Events) ---
+function attachPointerDrag(el, payload, iconKeyForGhost) {
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+
+    el.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
+        state.draggedData = payload;
+        state.isPointerDragging = true;
+
+        const ghost = document.getElementById('drag-ghost');
+        ghost.innerHTML = getIngredientVisual(iconKeyForGhost);
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+        ghost.classList.remove('hidden');
+
+        el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+        if (!state.isPointerDragging || state.draggedData !== payload) return;
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+            moved = true;
+        }
+        const ghost = document.getElementById('drag-ghost');
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+
+        highlightDropZoneAt(e.clientX, e.clientY);
+    });
+
+    el.addEventListener('pointerup', (e) => {
+        if (!state.isPointerDragging || state.draggedData !== payload) return;
+        const ghost = document.getElementById('drag-ghost');
+        ghost.classList.add('hidden');
+        clearDropZoneHighlights();
+        state.isPointerDragging = false;
+
+        if (!moved && payload.source === 'board') {
+            handleBoardChop(payload.item);
+            state.draggedData = null;
+            return;
+        }
+
+        const targetZone = findDropZoneAt(e.clientX, e.clientY);
+        if (targetZone) {
+            applyDropToZone(targetZone);
+        }
+        state.draggedData = null;
+    });
+}
+
+function findDropZoneAt(x, y) {
+    const zones = document.querySelectorAll('[data-zone]');
+    for (const zone of zones) {
+        const rect = zone.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+            return zone.dataset.zone;
+        }
+    }
+    return null;
+}
+
+function highlightDropZoneAt(x, y) {
+    clearDropZoneHighlights();
+    const zones = document.querySelectorAll('[data-zone]');
+    for (const zone of zones) {
+        const rect = zone.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+            zone.classList.add('drag-over');
+        }
+    }
+}
+
+function clearDropZoneHighlights() {
+    document.querySelectorAll('[data-zone]').forEach(z => z.classList.remove('drag-over'));
+}
+
+function applyDropToZone(targetZone) {
+    if (!state.draggedData) return;
+    const { source, item } = state.draggedData;
+
+    if (source === 'board') state.boardItem = null;
+    if (source === 'stove') state.panItem = null;
+    if (source === 'plate') state.plateItems = state.plateItems.filter(i => i !== item);
+
+    if (targetZone === 'board') {
+        if (state.boardItem) showToast('На доске уже лежит продукт!');
+        else state.boardItem = item;
+    } else if (targetZone === 'stove') {
+        if (state.panItem) showToast('Сковорода уже занята!');
+        else state.panItem = item;
+    } else if (targetZone === 'plate') {
+        state.plateItems.push(item);
+    } else if (targetZone === 'sink') {
+        showToast('💧 Продукт выброшен в раковину');
+    }
+
+    renderStations();
+}
+
+function handleBoardChop(itemObj) {
+    const meta = ITEMS_DB[itemObj.id];
+    if (meta.choppable && itemObj.state === 'raw') {
+        itemObj.state = 'chopped';
+        showToast(`🔪 ${itemObj.name} аккуратно нарезан!`);
+        renderStations();
+    } else {
+        showToast('Этот продукт не нужно нарезать');
+    }
+}
+
+// --- 6. Шкафчики и холодильник ---
 function openDrawer(category, title) {
     const drawer = document.getElementById('storage-drawer');
     const grid = document.getElementById('drawer-items');
@@ -119,27 +236,23 @@ function openDrawer(category, title) {
         .forEach(item => {
             const slot = document.createElement('div');
             slot.className = 'storage-slot';
-            slot.draggable = true;
             slot.innerHTML = `${getIngredientVisual(item.id)}<span class="food-label">${item.name}</span>`;
 
-            slot.addEventListener('dragstart', () => {
-                state.draggedData = {
-                    source: 'storage',
-                    item: { id: item.id, name: item.name, state: 'raw', cookProgress: 0 }
-                };
-            });
-
+            const payload = {
+                source: 'storage',
+                item: { id: item.id, name: item.name, state: 'raw', cookProgress: 0 }
+            };
+            attachPointerDrag(slot, payload, item.id);
             grid.appendChild(slot);
         });
 
     drawer.classList.remove('hidden');
 }
 
-// --- 6. Отрисовка ингредиентов на рабочих зонах ---
+// --- 7. Отрисовка зон ---
 function createFoodElement(itemObj, sourceZone) {
     const el = document.createElement('div');
     el.className = `food-item ${itemObj.state}`;
-    el.draggable = true;
 
     let iconKey = itemObj.id;
     if (itemObj.id === 'egg' && itemObj.state === 'cooked') iconKey = 'egg_cooked';
@@ -155,7 +268,6 @@ function createFoodElement(itemObj, sourceZone) {
         <span class="food-label">${itemObj.name}${stateText}</span>
     `;
 
-    // Прогресс-бар если на сковороде
     if (sourceZone === 'stove' && ITEMS_DB[itemObj.id].cookable) {
         const barWrap = document.createElement('div');
         barWrap.className = 'cook-progress';
@@ -168,43 +280,23 @@ function createFoodElement(itemObj, sourceZone) {
         el.appendChild(barWrap);
     }
 
-    // Клик по доске — нарезка
-    if (sourceZone === 'board') {
-        el.addEventListener('click', () => {
-            const meta = ITEMS_DB[itemObj.id];
-            if (meta.choppable && itemObj.state === 'raw') {
-                itemObj.state = 'chopped';
-                showToast(`🔪 ${itemObj.name} аккуратно нарезан!`);
-                renderStations();
-            } else {
-                showToast('Этот продукт не нужно нарезать');
-            }
-        });
-    }
-
-    el.addEventListener('dragstart', () => {
-        state.draggedData = { source: sourceZone, item: itemObj };
-    });
-
+    attachPointerDrag(el, { source: sourceZone, item: itemObj }, iconKey);
     return el;
 }
 
 function renderStations() {
-    // Доска
     const boardEl = document.getElementById('cutting-board');
     boardEl.innerHTML = '';
     if (state.boardItem) {
         boardEl.appendChild(createFoodElement(state.boardItem, 'board'));
     }
 
-    // Сковорода
     const panEl = document.getElementById('pan-contents');
     panEl.innerHTML = '';
     if (state.panItem) {
         panEl.appendChild(createFoodElement(state.panItem, 'stove'));
     }
 
-    // Тарелка
     const plateEl = document.getElementById('serving-plate');
     plateEl.innerHTML = '';
     state.plateItems.forEach(item => {
@@ -219,7 +311,7 @@ function renderStations() {
     }
 }
 
-// --- 7. Цикл готовки и анимация пара ---
+// --- 8. Готовка и пар ---
 function cookingLoop() {
     if (!state.stoveOn || !state.panItem) return;
 
@@ -244,13 +336,13 @@ function spawnSteam() {
     const container = document.getElementById('steam-container');
     const bubble = document.createElement('div');
     bubble.className = 'steam-bubble';
-    bubble.style.left = (25 + Math.random() * 45) + 'px';
-    bubble.style.top = '20px';
+    bubble.style.left = (20 + Math.random() * 35) + 'px';
+    bubble.style.top = '15px';
     container.appendChild(bubble);
     setTimeout(() => bubble.remove(), 1400);
 }
 
-// --- 8. Проверка заказов и книга рецептов ---
+// --- 9. Заказы и рецепты ---
 function renderOrder() {
     const order = RECIPES[state.currentOrderIndex];
     document.getElementById('order-title').textContent = order.title;
@@ -291,7 +383,7 @@ function renderRecipeBook() {
     `).join('');
 }
 
-// --- 9. Обработчики событий и Drag-and-Drop ---
+// --- 10. События ---
 function setupEventListeners() {
     document.getElementById('zone-fridge').addEventListener('click', () => openDrawer('fridge', '❄️ Холодильник'));
     document.getElementById('zone-spices').addEventListener('click', () => openDrawer('spices', '🌿 Шкафчик со специями'));
@@ -308,48 +400,6 @@ function setupEventListeners() {
     });
 
     document.getElementById('btn-serve').addEventListener('click', checkOrder);
-
-    // Настройка Drop-зон
-    const dropZones = document.querySelectorAll('[data-zone]');
-    dropZones.forEach(zone => {
-        zone.addEventListener('dragover', e => {
-            e.preventDefault();
-            zone.classList.add('drag-over');
-        });
-
-        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-
-        zone.addEventListener('drop', e => {
-            e.preventDefault();
-            zone.classList.remove('drag-over');
-            if (!state.draggedData) return;
-
-            const targetZone = zone.dataset.zone;
-            const { source, item } = state.draggedData;
-
-            // Очистка старого места, если перетащили со стола или сковороды
-            if (source === 'board') state.boardItem = null;
-            if (source === 'stove') state.panItem = null;
-            if (source === 'plate') state.plateItems = state.plateItems.filter(i => i !== item);
-
-            // Помещение в новую зону
-            if (targetZone === 'board') {
-                if (state.boardItem) showToast('На доске уже лежит продукт!');
-                else state.boardItem = item;
-            } else if (targetZone === 'stove') {
-                if (state.panItem) showToast('Сковорода уже занята!');
-                else state.panItem = item;
-            } else if (targetZone === 'plate') {
-                state.plateItems.push(item);
-            } else if (targetZone === 'sink') {
-                showToast('💧 Продукт выброшен в раковину');
-            }
-
-            state.draggedData = null;
-            renderStations();
-        });
-    });
 }
 
-// Запуск игры
 initGame();
