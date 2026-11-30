@@ -10,17 +10,17 @@ const IMAGE_ASSETS = {
 };
 
 const FALLBACK_SVG = {
-    egg: `<svg viewBox="0 0 64 64" width="38" height="38"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#c9a679" stroke-width="3"/></svg>`,
-    egg_cooked: `<svg viewBox="0 0 64 64" width="40" height="40"><path d="M14,34 C10,22 24,12 36,15 C48,18 55,28 50,40 C45,52 20,50 14,34 Z" fill="#ffffff" stroke="#e0dcd3" stroke-width="2"/><circle cx="33" cy="33" r="9" fill="#ffb703"/></svg>`,
-    bacon: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M12,22 Q24,14 32,22 T52,22 L52,42 Q40,50 32,42 T12,42 Z" fill="#d9534f" stroke="#a94442" stroke-width="2"/></svg>`,
-    bread: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14,24 C14,14 50,14 50,24 L48,48 C48,51 16,51 16,48 Z" fill="#e6b87d" stroke="#9c6635" stroke-width="3"/></svg>`,
-    dough: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14,38 C14,22 50,22 50,38 C50,46 14,46 14,38 Z" fill="#fff3d6" stroke="#d4b483" stroke-width="2.5"/></svg>`,
-    dough_baked: `<svg viewBox="0 0 64 64" width="40" height="40"><path d="M12,36 C12,18 52,18 52,36 C52,46 12,46 12,36 Z" fill="#d98236" stroke="#8c4a14" stroke-width="2.5"/></svg>`,
-    tomato: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/></svg>`,
-    tomato_chopped: `<svg viewBox="0 0 64 64" width="38" height="38"><circle cx="23" cy="36" r="12" fill="#e63946"/><circle cx="41" cy="32" r="12" fill="#ff758f"/></svg>`,
-    cheese: `<svg viewBox="0 0 64 64" width="38" height="38"><polygon points="12,44 52,44 44,20" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/></svg>`,
-    herbs: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M20,44 Q32,20 44,18 Q36,36 20,44 Z" fill="#52b788"/></svg>`,
-    salt: `<svg viewBox="0 0 64 64" width="36" height="36"><rect x="22" y="22" width="20" height="28" rx="4" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/></svg>`
+    egg: `<svg viewBox="0 0 64 64" width="36" height="36"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#c9a679" stroke-width="3"/></svg>`,
+    egg_cooked: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14,34 C10,22 24,12 36,15 C48,18 55,28 50,40 C45,52 20,50 14,34 Z" fill="#ffffff" stroke="#e0dcd3" stroke-width="2"/><circle cx="33" cy="33" r="9" fill="#ffb703"/></svg>`,
+    bacon: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M12,22 Q24,14 32,22 T52,22 L52,42 Q40,50 32,42 T12,42 Z" fill="#d9534f" stroke="#a94442" stroke-width="2"/></svg>`,
+    bread: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M14,24 C14,14 50,14 50,24 L48,48 C48,51 16,51 16,48 Z" fill="#e6b87d" stroke="#9c6635" stroke-width="3"/></svg>`,
+    dough: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M14,38 C14,22 50,22 50,38 C50,46 14,46 14,38 Z" fill="#fff3d6" stroke="#d4b483" stroke-width="2.5"/></svg>`,
+    dough_baked: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M12,36 C12,18 52,18 52,36 C52,46 12,46 12,36 Z" fill="#d98236" stroke="#8c4a14" stroke-width="2.5"/></svg>`,
+    tomato: `<svg viewBox="0 0 64 64" width="36" height="36"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/></svg>`,
+    tomato_chopped: `<svg viewBox="0 0 64 64" width="36" height="36"><circle cx="23" cy="36" r="12" fill="#e63946"/><circle cx="41" cy="32" r="12" fill="#ff758f"/></svg>`,
+    cheese: `<svg viewBox="0 0 64 64" width="36" height="36"><polygon points="12,44 52,44 44,20" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/></svg>`,
+    herbs: `<svg viewBox="0 0 64 64" width="34" height="34"><path d="M20,44 Q32,20 44,18 Q36,36 20,44 Z" fill="#52b788"/></svg>`,
+    salt: `<svg viewBox="0 0 64 64" width="34" height="34"><rect x="22" y="22" width="20" height="28" rx="4" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/></svg>`
 };
 
 function getIngredientVisual(key) {
@@ -73,7 +73,7 @@ const soundFX = {
     }
 };
 
-// --- 3. База данных продуктов, гостей и рецептов ---
+// --- 3. База данных ---
 const ITEMS_DB = {
     egg: { id: 'egg', name: 'Яйцо', category: 'fridge', cookable: true, bakeable: false, choppable: false },
     bacon: { id: 'bacon', name: 'Бекон', category: 'fridge', cookable: true, bakeable: false, choppable: false },
@@ -141,6 +141,9 @@ const TIME_MODES = [
 // --- 4. Состояние игры ---
 const state = {
     coins: 0,
+    day: 1,
+    minutesOfDay: 8 * 60, // 08:00
+    energy: 100,
     currentOrderIndex: 0,
     timeIndex: 0,
     stoveOn: false,
@@ -153,14 +156,72 @@ const state = {
     isPointerDragging: false
 };
 
-// --- 5. Инициализация ---
+// --- 5. Инициализация и игровой ритм долины ---
 function initGame() {
     createDustParticles();
     applyTimeMode();
+    renderHud();
     renderOrder();
     renderRecipeBook();
     setupEventListeners();
     setInterval(cookingLoop, 200);
+    setInterval(valleyClockTick, 1500);
+}
+
+function valleyClockTick() {
+    state.minutesOfDay += 5;
+    if (state.energy < 100 && !state.stoveOn && !state.ovenOn) {
+        state.energy = Math.min(100, state.energy + 1);
+    }
+
+    // Мягкая автоматическая смена настроения дня по часам, если игрок сам не переключил
+    if (state.minutesOfDay >= 17 * 60 && state.minutesOfDay < 20 * 60 && state.timeIndex === 0) {
+        state.timeIndex = 1;
+        applyTimeMode();
+    } else if (state.minutesOfDay >= 20 * 60 && state.timeIndex === 1) {
+        state.timeIndex = 2;
+        applyTimeMode();
+    }
+
+    if (state.minutesOfDay >= 24 * 60) {
+        state.minutesOfDay = 8 * 60;
+        state.day += 1;
+        state.energy = 100;
+        state.timeIndex = 0;
+        applyTimeMode();
+        showToast(`🌅 Наступил День ${state.day}! Силы полностью восстановлены.`);
+    }
+    renderHud();
+}
+
+function spendEnergy(amount) {
+    state.energy = Math.max(0, state.energy - amount);
+    renderHud();
+}
+
+function renderHud() {
+    const hours = String(Math.floor(state.minutesOfDay / 60)).padStart(2, '0');
+    const mins = String(state.minutesOfDay % 60).padStart(2, '0');
+    document.getElementById('day-label').textContent = `День ${state.day}`;
+    document.getElementById('clock-time').textContent = `${hours}:${mins}`;
+    document.getElementById('energy-text').textContent = state.energy;
+
+    const fill = document.getElementById('energy-fill');
+    fill.style.width = state.energy + '%';
+    fill.style.background = state.energy > 30
+        ? 'linear-gradient(90deg, #74c69d, #52b788)'
+        : 'linear-gradient(90deg, #f28482, #e07a5f)';
+}
+
+function spawnFloatingPopup(text, x, y) {
+    const layer = document.getElementById('popups-layer');
+    const el = document.createElement('div');
+    el.className = 'floating-reward';
+    el.textContent = text;
+    el.style.left = (x || window.innerWidth * 0.5) + 'px';
+    el.style.top = (y || window.innerHeight * 0.4) + 'px';
+    layer.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
 }
 
 function createDustParticles() {
@@ -262,14 +323,14 @@ function attachPointerDrag(el, payload, iconKeyForGhost) {
         state.isPointerDragging = false;
 
         if (!moved && payload.source === 'board') {
-            handleBoardChop(payload.item);
+            handleBoardChop(payload.item, e.clientX, e.clientY);
             state.draggedData = null;
             return;
         }
 
         const targetZone = findDropZoneAt(e.clientX, e.clientY);
         if (targetZone) {
-            applyDropToZone(targetZone);
+            applyDropToZone(targetZone, e.clientX, e.clientY);
         }
         state.draggedData = null;
     });
@@ -301,7 +362,7 @@ function clearDropZoneHighlights() {
     document.querySelectorAll('[data-zone]').forEach(z => z.classList.remove('drag-over'));
 }
 
-function applyDropToZone(targetZone) {
+function applyDropToZone(targetZone, x, y) {
     if (!state.draggedData) return;
     const { source, item } = state.draggedData;
 
@@ -341,18 +402,21 @@ function applyDropToZone(targetZone) {
     } else if (targetZone === 'sink') {
         soundFX.chop();
         bounceStation('station-sink');
+        spawnFloatingPopup('💧', x, y);
         showToast('💧 Продукт выброшен в раковину');
     }
 
     renderStations();
 }
 
-function handleBoardChop(itemObj) {
+function handleBoardChop(itemObj, x, y) {
     const meta = ITEMS_DB[itemObj.id];
     if (meta.choppable && itemObj.state === 'raw') {
         itemObj.state = 'chopped';
+        spendEnergy(2);
         soundFX.chop();
         spawnChopSparks();
+        spawnFloatingPopup('🔪 -2 ⚡', x, y);
         bounceStation('station-board');
         showToast(`🔪 ${itemObj.name} аккуратно нарезан!`);
         renderStations();
@@ -436,21 +500,15 @@ function createFoodElement(itemObj, sourceZone) {
 function renderStations() {
     const boardEl = document.getElementById('cutting-board');
     boardEl.innerHTML = '';
-    if (state.boardItem) {
-        boardEl.appendChild(createFoodElement(state.boardItem, 'board'));
-    }
+    if (state.boardItem) boardEl.appendChild(createFoodElement(state.boardItem, 'board'));
 
     const panEl = document.getElementById('pan-contents');
     panEl.innerHTML = '';
-    if (state.panItem) {
-        panEl.appendChild(createFoodElement(state.panItem, 'stove'));
-    }
+    if (state.panItem) panEl.appendChild(createFoodElement(state.panItem, 'stove'));
 
     const ovenEl = document.getElementById('oven-contents');
     ovenEl.innerHTML = '';
-    if (state.ovenItem) {
-        ovenEl.appendChild(createFoodElement(state.ovenItem, 'oven'));
-    }
+    if (state.ovenItem) ovenEl.appendChild(createFoodElement(state.ovenItem, 'oven'));
 
     const panFrame = document.getElementById('frying-pan');
     panFrame.classList.toggle('sizzling', Boolean(state.stoveOn && state.panItem && ITEMS_DB[state.panItem.id].cookable));
@@ -459,16 +517,11 @@ function renderStations() {
 
     const plateEl = document.getElementById('serving-plate');
     plateEl.innerHTML = '';
-    state.plateItems.forEach(item => {
-        plateEl.appendChild(createFoodElement(item, 'plate'));
-    });
+    state.plateItems.forEach(item => plateEl.appendChild(createFoodElement(item, 'plate')));
 
     const serveBtn = document.getElementById('btn-serve');
-    if (state.plateItems.length > 0) {
-        serveBtn.classList.remove('hidden');
-    } else {
-        serveBtn.classList.add('hidden');
-    }
+    if (state.plateItems.length > 0) serveBtn.classList.remove('hidden');
+    else serveBtn.classList.add('hidden');
 }
 
 // --- 9. Готовка на плите и выпечка в духовке ---
@@ -540,7 +593,7 @@ function renderOrder() {
     card.classList.add('pop');
 }
 
-function checkOrder() {
+function checkOrder(e) {
     const order = RECIPES[state.currentOrderIndex];
     if (state.plateItems.length !== order.requirements.length) {
         showToast('❌ Состав на тарелке не совпадает с заказом гостя!');
@@ -553,13 +606,18 @@ function checkOrder() {
 
     if (isMatch) {
         state.coins += order.reward;
+        state.minutesOfDay += 25;
+        spendEnergy(6);
         document.getElementById('coins-count').textContent = state.coins;
         soundFX.success();
-        showToast(`🎉 Гость доволен! +${order.reward} монет`);
+        const rect = e?.currentTarget?.getBoundingClientRect();
+        spawnFloatingPopup(`+${order.reward}g ❤️`, rect?.left || 200, rect?.top || 200);
+        showToast(`🎉 ${order.guestAvatar} Гость доволен! +${order.reward}g`);
         state.plateItems = [];
         state.currentOrderIndex = (state.currentOrderIndex + 1) % RECIPES.length;
         renderOrder();
         renderStations();
+        renderHud();
     } else {
         showToast('🤔 Проверь нарезку, жарку или выпечку в духовке!');
     }
@@ -569,7 +627,7 @@ function renderRecipeBook() {
     const list = document.getElementById('recipes-list');
     list.innerHTML = RECIPES.map(r => `
         <div class="recipe-item">
-            <h4>${r.guestAvatar} ${r.title} (+${r.reward} 🪙)</h4>
+            <h4>${r.guestAvatar} ${r.title} (+${r.reward}g)</h4>
             <p>${r.steps}</p>
         </div>
     `).join('');
@@ -586,7 +644,8 @@ function setupEventListeners() {
     document.getElementById('window-plant').addEventListener('click', (e) => {
         e.stopPropagation();
         soundFX.pop();
-        showToast('🌿 Растение покачивается на ветерке!');
+        spawnFloatingPopup('🌿', e.clientX, e.clientY);
+        showToast('🌿 Растение покачивается на ветерке долины!');
     });
     document.getElementById('btn-close-drawer').addEventListener('click', () => document.getElementById('storage-drawer').classList.add('hidden'));
 
@@ -619,7 +678,17 @@ function setupEventListeners() {
 
     document.getElementById('btn-time').addEventListener('click', () => {
         state.timeIndex = (state.timeIndex + 1) % TIME_MODES.length;
+        if (state.timeIndex === 0) {
+            state.day += 1;
+            state.minutesOfDay = 8 * 60;
+            state.energy = 100;
+        } else if (state.timeIndex === 1) {
+            state.minutesOfDay = 17 * 60 + 30;
+        } else {
+            state.minutesOfDay = 21 * 60;
+        }
         applyTimeMode();
+        renderHud();
         soundFX.pop();
         showToast(TIME_MODES[state.timeIndex].note);
     });
