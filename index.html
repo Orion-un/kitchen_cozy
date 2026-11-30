@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pelican Home Cafe — Кухня в стиле Stardew</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <title>Pelican Home Cafe — Уютная кухня</title>
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <div id="game-container" class="time-morning">
@@ -13,7 +13,7 @@
         <div class="sun-rays"></div>
         <div class="dust-particles" id="dust-container"></div>
 
-        <!-- Верхняя панель в стиле долины: Гость/Заказ + HUD времени, энергии, монет -->
+        <!-- Верхняя панель -->
         <header class="top-bar">
             <div class="orders-panel" id="orders-panel">
                 <div class="order-card sd-box" id="current-order">
@@ -35,7 +35,7 @@
                         <span id="day-label">День 1</span>
                         <span id="clock-time">08:00</span>
                     </div>
-                    <div class="energy-bar-wrap" title="Энергия (восстанавливается со временем или при смене дня)">
+                    <div class="energy-bar-wrap" title="Энергия">
                         <span>⚡</span>
                         <div class="energy-bar">
                             <div class="energy-fill" id="energy-fill"></div>
@@ -53,10 +53,12 @@
             </div>
         </header>
 
-        <!-- Основное пространство кухни -->
+        <!-- Цельная сцена уютной кухни -->
         <main class="kitchen-scene">
-            <!-- Задняя стена, окно и навесные шкафы -->
-            <div class="wall-area">
+            <!-- Верхняя часть: стена, полка, шкафчики и окно -->
+            <section class="wall-area">
+                <div class="wall-shelf"></div>
+
                 <div class="cabinet spices-cabinet" id="zone-spices" title="Открыть специи">
                     <div class="cabinet-door">
                         <span>Специи</span>
@@ -71,6 +73,8 @@
                         <div class="cloud cloud-1"></div>
                         <div class="cloud cloud-2"></div>
                         <div class="tree-foliage"></div>
+                        <div class="window-cross-v"></div>
+                        <div class="window-cross-h"></div>
                     </div>
                     <div class="window-sill">
                         <div class="plant-pot" id="window-plant">🌿</div>
@@ -83,10 +87,10 @@
                         <div class="handle"></div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Нижняя зона: Холодильник, Столешница, Плита и Духовка, Раковина -->
-            <div class="counter-area">
+            <!-- Нижняя часть: единая кухонная линия и деревянный пол -->
+            <section class="counter-area">
                 <div class="fridge" id="zone-fridge" title="Открыть холодильник">
                     <div class="fridge-top">
                         <div class="fridge-handle"></div>
@@ -98,21 +102,21 @@
                 </div>
 
                 <div class="countertop">
-                    <!-- Зона нарезки -->
-                    <div class="work-station" id="station-board" data-zone="board">
-                        <span class="zone-hint">Доска (тап — резать)</span>
+                    <!-- Доска -->
+                    <div class="work-station station-board-wrap" id="station-board" data-zone="board">
+                        <span class="zone-hint">Доска · тап</span>
                         <div class="cutting-board" id="cutting-board"></div>
                         <div class="fx-layer" id="board-fx"></div>
                     </div>
 
-                    <!-- Зона сборки и подачи -->
-                    <div class="work-station" id="station-plate" data-zone="plate">
-                        <span class="zone-hint">Тарелка подачи</span>
+                    <!-- Тарелка -->
+                    <div class="work-station station-plate-wrap" id="station-plate" data-zone="plate">
+                        <span class="zone-hint">Тарелка</span>
                         <div class="serving-plate" id="serving-plate"></div>
-                        <button class="serve-btn hidden" id="btn-serve">Подать гостю ✨</button>
+                        <button class="serve-btn hidden" id="btn-serve">Подать ✨</button>
                     </div>
 
-                    <!-- Плита и Духовка -->
+                    <!-- Плита и духовка -->
                     <div class="stove-unit">
                         <div class="stove-top" id="station-stove" data-zone="stove">
                             <span class="zone-hint">Плита</span>
@@ -126,7 +130,7 @@
                             <button class="stove-knob" id="btn-stove-toggle" title="Включить/выключить конфорку">🔥</button>
                         </div>
 
-                        <div class="oven-door" id="station-oven" data-zone="oven" title="Перетащи тесто сюда">
+                        <div class="oven-door" id="station-oven" data-zone="oven" title="Духовка">
                             <div class="oven-window" id="oven-window">
                                 <div class="oven-warmth" id="oven-warmth"></div>
                                 <div class="oven-contents" id="oven-contents"></div>
@@ -139,14 +143,16 @@
                     <div class="sink-unit" id="station-sink" data-zone="sink" title="Сбросить/помыть">
                         <div class="faucet"></div>
                         <div class="sink-basin">
-                            <span class="zone-hint">Раковина</span>
+                            <span class="zone-hint">Мойка</span>
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <div class="kitchen-floor"></div>
+            </section>
         </main>
 
-        <!-- Выдвижная панель (Холодильник / Специи) -->
+        <!-- Выдвижная панель -->
         <aside class="drawer-modal sd-box hidden" id="storage-drawer">
             <div class="drawer-header">
                 <h2 id="drawer-title">Холодильник</h2>
@@ -156,7 +162,7 @@
             <div class="items-grid" id="drawer-items"></div>
         </aside>
 
-        <!-- Модальное окно: Книга рецептов -->
+        <!-- Книга рецептов -->
         <div class="modal-backdrop hidden" id="recipes-modal">
             <div class="recipe-book sd-box">
                 <div class="book-header">
@@ -167,16 +173,11 @@
             </div>
         </div>
 
-        <!-- Всплывающие награды/иконки (+45g, ❤️) -->
         <div class="popups-layer" id="popups-layer"></div>
-
-        <!-- Плавающий призрак при перетаскивании -->
         <div class="drag-ghost hidden" id="drag-ghost"></div>
-
-        <!-- Уведомления -->
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=7"></script>
+    <script src="game.js?v=8"></script>
 </body>
 </html>
