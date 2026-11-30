@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pelican Home Cafe — Уютная кухня</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
     <div id="game-container" class="time-morning">
@@ -55,10 +55,8 @@
 
         <!-- Цельная сцена уютной кухни -->
         <main class="kitchen-scene">
-            <!-- Верхняя часть: стена, полка, шкафчики и окно -->
+            <!-- Верхняя часть: длинное окно во всю стену и шкафчики -->
             <section class="wall-area">
-                <div class="wall-shelf"></div>
-
                 <div class="cabinet spices-cabinet" id="zone-spices" title="Открыть специи">
                     <div class="cabinet-door">
                         <span>Специи</span>
@@ -72,8 +70,11 @@
                         <div class="moon-glow"></div>
                         <div class="cloud cloud-1"></div>
                         <div class="cloud cloud-2"></div>
-                        <div class="tree-foliage"></div>
-                        <div class="window-cross-v"></div>
+                        <div class="cloud cloud-3"></div>
+                        <div class="tree-foliage tree-left"></div>
+                        <div class="tree-foliage tree-right"></div>
+                        <div class="window-mullion mullion-1"></div>
+                        <div class="window-mullion mullion-2"></div>
                         <div class="window-cross-h"></div>
                     </div>
                     <div class="window-sill">
@@ -87,6 +88,8 @@
                         <div class="handle"></div>
                     </div>
                 </div>
+
+                <div class="wall-shelf"></div>
             </section>
 
             <!-- Нижняя часть: единая кухонная линия и деревянный пол -->
@@ -178,6 +181,6 @@
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=8"></script>
+    <script src="game.js?v=7"></script>
 </body>
 </html>
