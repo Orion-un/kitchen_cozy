@@ -14,7 +14,7 @@ const VECTOR_SPRITES = {
     salt: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="21" y="20" width="22" height="30" rx="5" fill="#f8f9fa" stroke="#495057" stroke-width="2.5"/><rect x="23" y="14" width="18" height="7" rx="2" fill="#ced4da" stroke="#495057" stroke-width="2"/><circle cx="28" cy="17" r="1.2" fill="#495057"/><circle cx="32" cy="17" r="1.2" fill="#495057"/><circle cx="36" cy="17" r="1.2" fill="#495057"/></svg>`
 };
 
-// Слои сборки блюда на тарелке: основа снизу, начинка по центру, приправы сверху
+// Слои сборки блюда на тарелке: основа снизу, начинка по центру
 const PLATE_LAYER_LAYOUTS = {
     bread:  { tx: 0,   ty: 5,   rot: -4,  z: 2 },
     dough:  { tx: 0,   ty: 5,   rot: 0,   z: 2 },
@@ -22,9 +22,16 @@ const PLATE_LAYER_LAYOUTS = {
     egg:    { tx: 0,   ty: 1,   rot: 0,   z: 4 },
     bacon:  { tx: 2,   ty: -3,  rot: 8,   z: 5 },
     cheese: { tx: 0,   ty: 0,   rot: 0,   z: 5 },
-    pepper: { tx: 14,  ty: -12, rot: 14,  z: 7 },
     salt:   { tx: -14, ty: -12, rot: -14, z: 7 }
 };
+
+// Координаты мелких точек перца на тарелке (в процентах внутри круга тарелки)
+const PEPPER_DOT_COORDS = [
+    { x: 44, y: 42 }, { x: 52, y: 39 }, { x: 60, y: 45 }, { x: 48, y: 50 },
+    { x: 56, y: 53 }, { x: 41, y: 55 }, { x: 63, y: 56 }, { x: 50, y: 61 },
+    { x: 58, y: 48 }, { x: 45, y: 46 }, { x: 54, y: 44 }, { x: 61, y: 51 },
+    { x: 47, y: 57 }, { x: 55, y: 59 }, { x: 39, y: 49 }, { x: 65, y: 48 }
+];
 
 function getIngredientVisual(key) {
     return VECTOR_SPRITES[key] || VECTOR_SPRITES.egg;
@@ -283,19 +290,30 @@ function spawnChopSparks() {
 function spawnPepperSprinkle() {
     const fx = document.getElementById('plate-sprinkle-fx');
     if (!fx) return;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 18; i++) {
         const grain = document.createElement('div');
         grain.className = 'pepper-grain';
-        const px = (Math.random() - 0.5) * 34;
-        const py = (Math.random() - 0.35) * 26;
+        const px = (Math.random() - 0.5) * 38;
+        const py = (Math.random() - 0.35) * 28;
         grain.style.setProperty('--px', px + 'px');
         grain.style.setProperty('--py', py + 'px');
-        grain.style.left = (42 + Math.random() * 32) + 'px';
-        grain.style.top = (34 + Math.random() * 24) + 'px';
-        grain.style.animationDelay = (i * 25) + 'ms';
+        grain.style.left = (44 + Math.random() * 36) + 'px';
+        grain.style.top = (36 + Math.random() * 28) + 'px';
+        grain.style.animationDelay = (i * 22) + 'ms';
         fx.appendChild(grain);
         setTimeout(() => grain.remove(), 750);
     }
+}
+
+function spawnOvenSteam() {
+    const container = document.getElementById('oven-steam');
+    if (!container) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'steam-bubble';
+    bubble.style.left = (35 + Math.random() * 45) + '%';
+    bubble.style.top = '55%';
+    container.appendChild(bubble);
+    setTimeout(() => bubble.remove(), 1350);
 }
 
 function spawnKettleSteam() {
@@ -510,7 +528,10 @@ function createFoodElement(itemObj, sourceZone) {
     const freshClass = itemObj._isFresh ? ' fresh-spawn' : '';
     itemObj._isFresh = false;
 
-    el.className = `food-item ${itemObj.state}${freshClass}${isActivelyCooking ? ' is-cooking' : ''}`;
+    const bakingClass = (sourceZone === 'oven' && isActivelyCooking) ? ' is-baking' : '';
+    const cookingClass = (sourceZone !== 'oven' && isActivelyCooking) ? ' is-cooking' : '';
+
+    el.className = `food-item ${itemObj.state}${freshClass}${cookingClass}${bakingClass}`;
 
     const iconKey = resolveIconKey(itemObj);
 
@@ -598,14 +619,39 @@ function renderOven() {
     if (state.ovenItem) ovenEl.appendChild(createFoodElement(state.ovenItem, 'oven'));
 
     document.getElementById('oven-warmth').classList.toggle('active', state.ovenOn);
+    document.getElementById('baking-tray').classList.toggle('baking-active', Boolean(state.ovenOn && state.ovenItem));
+}
+
+function renderPlatePepperDots() {
+    const dotsContainer = document.getElementById('plate-pepper-dots');
+    dotsContainer.innerHTML = '';
+    const pepperCount = state.plateItems.filter(i => i.id === 'pepper').length;
+    if (pepperCount === 0) return;
+
+    const activeDots = PEPPER_DOT_COORDS.slice(0, Math.min(PEPPER_DOT_COORDS.length, pepperCount * 10));
+    activeDots.forEach((pt, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'pepper-settled-dot';
+        dot.style.left = pt.x + '%';
+        dot.style.top = pt.y + '%';
+        dot.style.animationDelay = (idx * 18) + 'ms';
+        dotsContainer.appendChild(dot);
+    });
 }
 
 function renderPlate() {
     const assemblyEl = document.getElementById('plate-dish-assembly');
     assemblyEl.innerHTML = '';
+
     state.plateItems.forEach((item, idx) => {
+        if (item.id === 'pepper') {
+            item._isFresh = false;
+            return;
+        }
         assemblyEl.appendChild(createPlateLayerElement(item, idx));
     });
+
+    renderPlatePepperDots();
 
     const serveBtn = document.getElementById('btn-serve');
     if (state.plateItems.length > 0) serveBtn.classList.remove('hidden');
@@ -619,8 +665,9 @@ function renderStations() {
     renderPlate();
 }
 
-// --- 9. Готовка и пар ---
+// --- 9. Готовка, запекание и пар ---
 let sizzleTick = 0;
+let bakeSteamTick = 0;
 
 function cookingLoop() {
     if (state.stoveOn && state.panItem) {
@@ -647,11 +694,13 @@ function cookingLoop() {
         const meta = ITEMS_DB[state.ovenItem.id];
         if (meta.bakeable) {
             state.ovenItem.cookProgress += 5;
+            bakeSteamTick++;
+            if (bakeSteamTick % 4 === 0) spawnOvenSteam();
 
             if (state.ovenItem.cookProgress >= 100 && state.ovenItem.state === 'raw') {
                 state.ovenItem.state = 'baked';
                 soundFX.pop();
-                showToast(`🥐 ${state.ovenItem.name} румяно испеклось в духовке!`);
+                showToast(`🥐 ${state.ovenItem.name} румяно испеклось на противне!`);
             } else if (state.ovenItem.cookProgress >= 180 && state.ovenItem.state === 'baked') {
                 state.ovenItem.state = 'burnt';
                 showToast(`🔥 Ой! Выпечка в духовке подгорела...`);
