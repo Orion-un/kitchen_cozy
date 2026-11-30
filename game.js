@@ -371,6 +371,8 @@ function applyDropToZone(targetZone, x, y) {
     if (source === 'oven') state.ovenItem = null;
     if (source === 'plate') state.plateItems = state.plateItems.filter(i => i !== item);
 
+    item._isFresh = true;
+
     if (targetZone === 'board') {
         if (state.boardItem) {
             showToast('На доске уже лежит продукт!');
@@ -413,13 +415,14 @@ function handleBoardChop(itemObj, x, y) {
     const meta = ITEMS_DB[itemObj.id];
     if (meta.choppable && itemObj.state === 'raw') {
         itemObj.state = 'chopped';
+        itemObj._isFresh = true;
         spendEnergy(2);
         soundFX.chop();
         spawnChopSparks();
         spawnFloatingPopup('🔪 -2 ⚡', x, y);
         bounceStation('station-board');
         showToast(`🔪 ${itemObj.name} аккуратно нарезан!`);
-        renderStations();
+        renderBoard();
     } else {
         showToast('Этот продукт не нужно нарезать');
     }
@@ -442,7 +445,7 @@ function openDrawer(category, title) {
 
             const payload = {
                 source: 'storage',
-                item: { id: item.id, name: item.name, state: 'raw', cookProgress: 0 }
+                item: { id: item.id, name: item.name, state: 'raw', cookProgress: 0, _isFresh: true }
             };
             attachPointerDrag(slot, payload, item.id);
             grid.appendChild(slot);
@@ -451,7 +454,7 @@ function openDrawer(category, title) {
     drawer.classList.remove('hidden');
 }
 
-// --- 8. Отрисовка зон ---
+// --- 8. Отрисовка зон без лишнего дергания ---
 function resolveIconKey(itemObj) {
     if (itemObj.id === 'egg' && itemObj.state === 'cooked') return 'egg_cooked';
     if (itemObj.id === 'tomato' && itemObj.state === 'chopped') return 'tomato_chopped';
@@ -465,7 +468,10 @@ function createFoodElement(itemObj, sourceZone) {
         (sourceZone === 'stove' && state.stoveOn && ITEMS_DB[itemObj.id].cookable && itemObj.state !== 'burnt') ||
         (sourceZone === 'oven' && state.ovenOn && ITEMS_DB[itemObj.id].bakeable && itemObj.state !== 'burnt');
 
-    el.className = `food-item ${itemObj.state}${isActivelyCooking ? ' is-cooking' : ''}`;
+    const freshClass = itemObj._isFresh ? ' fresh-spawn' : '';
+    itemObj._isFresh = false;
+
+    el.className = `food-item ${itemObj.state}${freshClass}${isActivelyCooking ? ' is-cooking' : ''}`;
 
     const iconKey = resolveIconKey(itemObj);
 
@@ -501,24 +507,30 @@ function createFoodElement(itemObj, sourceZone) {
     return el;
 }
 
-function renderStations() {
+function renderBoard() {
     const boardEl = document.getElementById('cutting-board');
     boardEl.innerHTML = '';
     if (state.boardItem) boardEl.appendChild(createFoodElement(state.boardItem, 'board'));
+}
 
+function renderStove() {
     const panEl = document.getElementById('pan-contents');
     panEl.innerHTML = '';
     if (state.panItem) panEl.appendChild(createFoodElement(state.panItem, 'stove'));
 
+    const panFrame = document.getElementById('frying-pan');
+    panFrame.classList.toggle('sizzling', Boolean(state.stoveOn && state.panItem && ITEMS_DB[state.panItem.id].cookable));
+}
+
+function renderOven() {
     const ovenEl = document.getElementById('oven-contents');
     ovenEl.innerHTML = '';
     if (state.ovenItem) ovenEl.appendChild(createFoodElement(state.ovenItem, 'oven'));
 
-    const panFrame = document.getElementById('frying-pan');
-    panFrame.classList.toggle('sizzling', Boolean(state.stoveOn && state.panItem && ITEMS_DB[state.panItem.id].cookable));
-
     document.getElementById('oven-warmth').classList.toggle('active', state.ovenOn);
+}
 
+function renderPlate() {
     const plateEl = document.getElementById('serving-plate');
     plateEl.innerHTML = '';
     state.plateItems.forEach(item => plateEl.appendChild(createFoodElement(item, 'plate')));
@@ -528,12 +540,17 @@ function renderStations() {
     else serveBtn.classList.add('hidden');
 }
 
+function renderStations() {
+    renderBoard();
+    renderStove();
+    renderOven();
+    renderPlate();
+}
+
 // --- 9. Готовка и пар ---
 let sizzleTick = 0;
 
 function cookingLoop() {
-    let changed = false;
-
     if (state.stoveOn && state.panItem) {
         const meta = ITEMS_DB[state.panItem.id];
         if (meta.cookable) {
@@ -550,7 +567,7 @@ function cookingLoop() {
                 showToast(`💨 Ой! ${state.panItem.name} подгорело...`);
             }
             spawnSteam();
-            changed = true;
+            renderStove();
         }
     }
 
@@ -567,11 +584,9 @@ function cookingLoop() {
                 state.ovenItem.state = 'burnt';
                 showToast(`🔥 Ой! Выпечка в духовке подгорела...`);
             }
-            changed = true;
+            renderOven();
         }
     }
-
-    if (changed) renderStations();
 }
 
 function spawnSteam() {
@@ -620,7 +635,7 @@ function checkOrder(e) {
         state.plateItems = [];
         state.currentOrderIndex = (state.currentOrderIndex + 1) % RECIPES.length;
         renderOrder();
-        renderStations();
+        renderPlate();
         renderHud();
     } else {
         showToast('🤔 Проверь нарезку, жарку или выпечку в духовке!');
@@ -685,7 +700,7 @@ function setupEventListeners() {
         document.getElementById('fire-ring').classList.toggle('active', state.stoveOn);
         soundFX.pop();
         showToast(state.stoveOn ? '🔥 Конфорка включена' : 'Конфорка выключена');
-        renderStations();
+        renderStove();
     });
 
     const ovenKnob = document.getElementById('btn-oven-toggle');
@@ -695,7 +710,7 @@ function setupEventListeners() {
         ovenKnob.classList.toggle('on', state.ovenOn);
         soundFX.pop();
         showToast(state.ovenOn ? '♨️ Духовка разогревается' : 'Духовка выключена');
-        renderStations();
+        renderOven();
     });
 
     document.getElementById('btn-time').addEventListener('click', () => {
