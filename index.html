@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pelican Home Cafe — Уютная кухня</title>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
     <div id="game-container" class="time-morning">
@@ -55,8 +55,22 @@
 
         <!-- Цельная сцена уютной кухни -->
         <main class="kitchen-scene">
-            <!-- Верхняя часть: длинное окно во всю стену и шкафчики -->
+            <!-- Верхняя часть: картины, длинное окно, растения, баночки и шкафчики -->
             <section class="wall-area">
+                <!-- Подвесное кашпо слева -->
+                <div class="hanging-plant" id="hanging-plant" title="Подвесное растение">🪴</div>
+
+                <!-- Картины над окном -->
+                <div class="wall-art-row">
+                    <div class="wall-frame frame-landscape" title="Картина с холмами">
+                        <div class="art-canvas art-hills"></div>
+                    </div>
+                    <div class="wall-frame frame-mug" title="Уютный кофейный эскиз">
+                        <div class="art-canvas art-mug">☕</div>
+                    </div>
+                </div>
+
+                <!-- Шкафчик со специями -->
                 <div class="cabinet spices-cabinet" id="zone-spices" title="Открыть специи">
                     <div class="cabinet-door">
                         <span>Специи</span>
@@ -64,6 +78,7 @@
                     </div>
                 </div>
 
+                <!-- Длинное панорамное окно -->
                 <div class="window-frame">
                     <div class="window-sky">
                         <div class="sun-glow"></div>
@@ -78,10 +93,12 @@
                         <div class="window-cross-h"></div>
                     </div>
                     <div class="window-sill">
-                        <div class="plant-pot" id="window-plant">🌿</div>
+                        <div class="plant-pot" id="window-plant" title="Цветок на подоконнике">🌿</div>
+                        <div class="sill-herb" title="Базилик">🌱</div>
                     </div>
                 </div>
 
+                <!-- Шкафчик с посудой -->
                 <div class="cabinet dishes-cabinet" id="zone-dishes" title="Посуда">
                     <div class="cabinet-door">
                         <span>Посуда</span>
@@ -89,7 +106,20 @@
                     </div>
                 </div>
 
-                <div class="wall-shelf"></div>
+                <!-- Полка с баночками, утварью и чайником -->
+                <div class="wall-shelf">
+                    <div class="shelf-jars">
+                        <div class="jar jar-flour" title="Мука"></div>
+                        <div class="jar jar-sugar" title="Сахар"></div>
+                        <div class="jar jar-tea" title="Травяной чай"></div>
+                    </div>
+                    <div class="utensil-holder" id="utensil-holder" title="Кухонная утварь">🥄🍴</div>
+                    <div class="cozy-kettle" id="cozy-kettle" title="Нажми на чайник">
+                        <span class="kettle-emoji">🫖</span>
+                        <div class="kettle-steam" id="kettle-steam"></div>
+                    </div>
+                    <div class="shelf-plant" title="Суккулент на полке">🌵</div>
+                </div>
             </section>
 
             <!-- Нижняя часть: единая кухонная линия и деревянный пол -->
@@ -181,6 +211,6 @@
         <div class="toast-message hidden" id="toast"></div>
     </div>
 
-    <script src="game.js?v=7"></script>
+    <script src="game.js?v=10"></script>
 </body>
 </html>
