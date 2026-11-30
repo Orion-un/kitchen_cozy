@@ -66,6 +66,7 @@ const soundFX = {
     drop() { this.playTone(220, 0.11, 'triangle', 0.06, 150); },
     chop() { this.playTone(680, 0.06, 'square', 0.03, 240); },
     sizzle() { this.playTone(190, 0.07, 'sawtooth', 0.015, 250); },
+    kettle() { this.playTone(880, 0.22, 'sine', 0.04, 1046); },
     success() {
         this.playTone(523.25, 0.14, 'triangle', 0.06);
         setTimeout(() => this.playTone(659.25, 0.14, 'triangle', 0.06), 110);
@@ -156,7 +157,7 @@ const state = {
     isPointerDragging: false
 };
 
-// --- 5. Инициализация и игровой ритм долины ---
+// --- 5. Инициализация ---
 function initGame() {
     createDustParticles();
     applyTimeMode();
@@ -278,7 +279,20 @@ function spawnChopSparks() {
     }
 }
 
-// --- 6. Перетаскивание мышью и пальцем (Pointer Events) ---
+function spawnKettleSteam() {
+    const container = document.getElementById('kettle-steam');
+    if (!container) return;
+    for (let i = 0; i < 3; i++) {
+        const b = document.createElement('div');
+        b.className = 'steam-bubble';
+        b.style.left = (i * 6) + 'px';
+        b.style.top = '0px';
+        container.appendChild(b);
+        setTimeout(() => b.remove(), 1400);
+    }
+}
+
+// --- 6. Перетаскивание мышью и пальцем ---
 function attachPointerDrag(el, payload, iconKeyForGhost) {
     let startX = 0;
     let startY = 0;
@@ -523,7 +537,7 @@ function renderStations() {
     else serveBtn.classList.add('hidden');
 }
 
-// --- 9. Готовка на плите и выпечка в духовке ---
+// --- 9. Готовка и пар ---
 let sizzleTick = 0;
 
 function cookingLoop() {
@@ -645,6 +659,24 @@ function setupEventListeners() {
         soundFX.pop();
         spawnFloatingPopup('🌿', e.clientX, e.clientY);
         showToast('🌿 Растение покачивается на ветерке долины!');
+    });
+    document.getElementById('hanging-plant').addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundFX.pop();
+        spawnFloatingPopup('🪴', e.clientX, e.clientY);
+        showToast('🪴 Подвесное кашпо мягко качается!');
+    });
+    document.getElementById('cozy-kettle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundFX.kettle();
+        spawnKettleSteam();
+        spawnFloatingPopup('🫖✨', e.clientX, e.clientY);
+        showToast('🫖 Чайник тихо закипает — аромат трав наполняет кухню!');
+    });
+    document.getElementById('utensil-holder').addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundFX.pop();
+        showToast('🥄 Лопатки и вилки всегда под рукой!');
     });
     document.getElementById('btn-close-drawer').addEventListener('click', () => document.getElementById('storage-drawer').classList.add('hidden'));
 
