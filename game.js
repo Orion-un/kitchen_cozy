@@ -1,33 +1,20 @@
-// --- 1. Иллюстрации ингредиентов (с резервным SVG) ---
-const IMAGE_ASSETS = {
-    egg_cooked: 'assets/egg-cooked.jpg',
-    bacon: 'assets/bacon-toast.jpg',
-    bread: 'assets/bacon-toast.jpg',
-    dough_baked: 'assets/bacon-toast.jpg',
-    tomato_chopped: 'assets/veggies.jpg',
-    cheese: 'assets/veggies.jpg',
-    herbs: 'assets/veggies.jpg'
-};
-
-const FALLBACK_SVG = {
-    egg: `<svg viewBox="0 0 64 64" width="36" height="36"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#c9a679" stroke-width="3"/></svg>`,
-    egg_cooked: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M14,34 C10,22 24,12 36,15 C48,18 55,28 50,40 C45,52 20,50 14,34 Z" fill="#ffffff" stroke="#e0dcd3" stroke-width="2"/><circle cx="33" cy="33" r="9" fill="#ffb703"/></svg>`,
-    bacon: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M12,22 Q24,14 32,22 T52,22 L52,42 Q40,50 32,42 T12,42 Z" fill="#d9534f" stroke="#a94442" stroke-width="2"/></svg>`,
-    bread: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M14,24 C14,14 50,14 50,24 L48,48 C48,51 16,51 16,48 Z" fill="#e6b87d" stroke="#9c6635" stroke-width="3"/></svg>`,
-    dough: `<svg viewBox="0 0 64 64" width="36" height="36"><path d="M14,38 C14,22 50,22 50,38 C50,46 14,46 14,38 Z" fill="#fff3d6" stroke="#d4b483" stroke-width="2.5"/></svg>`,
-    dough_baked: `<svg viewBox="0 0 64 64" width="38" height="38"><path d="M12,36 C12,18 52,18 52,36 C52,46 12,46 12,36 Z" fill="#d98236" stroke="#8c4a14" stroke-width="2.5"/></svg>`,
-    tomato: `<svg viewBox="0 0 64 64" width="36" height="36"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#9e2a2b" stroke-width="2"/></svg>`,
-    tomato_chopped: `<svg viewBox="0 0 64 64" width="36" height="36"><circle cx="23" cy="36" r="12" fill="#e63946"/><circle cx="41" cy="32" r="12" fill="#ff758f"/></svg>`,
-    cheese: `<svg viewBox="0 0 64 64" width="36" height="36"><polygon points="12,44 52,44 44,20" fill="#ffd166" stroke="#e09f3e" stroke-width="2"/></svg>`,
-    herbs: `<svg viewBox="0 0 64 64" width="34" height="34"><path d="M20,44 Q32,20 44,18 Q36,36 20,44 Z" fill="#52b788"/></svg>`,
-    salt: `<svg viewBox="0 0 64 64" width="34" height="34"><rect x="22" y="22" width="20" height="28" rx="4" fill="#f8f9fa" stroke="#adb5bd" stroke-width="2"/></svg>`
+// --- 1. Векторные иллюстрации (SVG) для всех продуктов и состояний ---
+const VECTOR_SPRITES = {
+    egg: `<svg class="vector-icon" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="18" ry="23" fill="#f7e1c6" stroke="#8c5828" stroke-width="3"/><path d="M23,22 Q27,16 32,17" fill="none" stroke="#fff7e4" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+    egg_cooked: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M13,34 C9,21 24,11 37,14 C50,17 56,28 51,41 C46,53 19,51 13,34 Z" fill="#ffffff" stroke="#8c5828" stroke-width="2.5"/><circle cx="33" cy="33" r="10" fill="#ffb703" stroke="#d97706" stroke-width="2"/><circle cx="30" cy="29" r="3" fill="#fff3b0"/></svg>`,
+    bacon: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M12,20 Q23,12 32,20 T52,20 L52,44 Q41,52 32,44 T12,44 Z" fill="#e05a47" stroke="#6e241b" stroke-width="2.5"/><path d="M12,28 Q23,20 32,28 T52,28" fill="none" stroke="#ffd6a5" stroke-width="3"/><path d="M12,36 Q23,28 32,36 T52,36" fill="none" stroke="#ffd6a5" stroke-width="2.5"/></svg>`,
+    bread: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M14,24 C14,13 50,13 50,24 L48,49 C48,52 16,52 16,49 Z" fill="#e8b878" stroke="#6e3f24" stroke-width="3"/><path d="M20,23 C20,18 44,18 44,23" fill="none" stroke="#f7d5a3" stroke-width="2.5"/></svg>`,
+    dough: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M13,39 C13,21 51,21 51,39 C51,47 13,47 13,39 Z" fill="#fff2d6" stroke="#8c5828" stroke-width="2.5"/><path d="M22,30 Q32,25 42,30" fill="none" stroke="#e6ccb2" stroke-width="2" stroke-linecap="round"/></svg>`,
+    dough_baked: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M12,37 C12,17 52,17 52,37 C52,47 12,47 12,37 Z" fill="#d97b29" stroke="#5c2c0c" stroke-width="2.5"/><path d="M20,28 Q32,22 44,28" fill="none" stroke="#f5a65b" stroke-width="3" stroke-linecap="round"/></svg>`,
+    tomato: `<svg class="vector-icon" viewBox="0 0 64 64"><circle cx="32" cy="35" r="18" fill="#e63946" stroke="#6e161d" stroke-width="2.5"/><path d="M32,17 L28,11 L32,14 L36,11 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="1.5"/><circle cx="26" cy="29" r="3.5" fill="#ff8fa3" opacity="0.7"/></svg>`,
+    tomato_chopped: `<svg class="vector-icon" viewBox="0 0 64 64"><circle cx="22" cy="37" r="11" fill="#e63946" stroke="#6e161d" stroke-width="2"/><circle cx="42" cy="34" r="11" fill="#ff5964" stroke="#6e161d" stroke-width="2"/><circle cx="32" cy="22" r="9" fill="#e63946" stroke="#6e161d" stroke-width="2"/></svg>`,
+    cheese: `<svg class="vector-icon" viewBox="0 0 64 64"><polygon points="10,45 54,45 45,19" fill="#ffd166" stroke="#8c5828" stroke-width="2.5"/><circle cx="28" cy="37" r="3" fill="#e09f3e"/><circle cx="39" cy="33" r="2.5" fill="#e09f3e"/><circle cx="35" cy="40" r="2" fill="#e09f3e"/></svg>`,
+    herbs: `<svg class="vector-icon" viewBox="0 0 64 64"><path d="M18,46 Q30,18 46,16 Q38,38 18,46 Z" fill="#52b788" stroke="#2d6a4f" stroke-width="2.5"/><path d="M20,44 Q32,30 42,19" fill="none" stroke="#b7e4c7" stroke-width="2"/></svg>`,
+    salt: `<svg class="vector-icon" viewBox="0 0 64 64"><rect x="21" y="20" width="22" height="30" rx="5" fill="#f8f9fa" stroke="#495057" stroke-width="2.5"/><rect x="23" y="14" width="18" height="7" rx="2" fill="#ced4da" stroke="#495057" stroke-width="2"/><circle cx="28" cy="17" r="1.2" fill="#495057"/><circle cx="32" cy="17" r="1.2" fill="#495057"/><circle cx="36" cy="17" r="1.2" fill="#495057"/></svg>`
 };
 
 function getIngredientVisual(key) {
-    const imgSrc = IMAGE_ASSETS[key];
-    const fallback = FALLBACK_SVG[key] || FALLBACK_SVG.egg;
-    if (!imgSrc) return fallback;
-    return `<img src="${imgSrc}" alt="${key}" class="sprite-img" onerror="this.outerHTML=${JSON.stringify(fallback)}">`;
+    return VECTOR_SPRITES[key] || VECTOR_SPRITES.egg;
 }
 
 // --- 2. Звуки через Web Audio API ---
@@ -265,11 +252,11 @@ function bounceStation(stationId) {
 function spawnChopSparks() {
     const fx = document.getElementById('board-fx');
     if (!fx) return;
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
         const spark = document.createElement('div');
         spark.className = 'chop-spark';
-        const angle = (Math.PI * 2 * i) / 7;
-        const dist = 20 + Math.random() * 18;
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 22 + Math.random() * 18;
         spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
         spark.style.setProperty('--dy', Math.sin(angle) * dist - 10 + 'px');
         spark.style.left = '50%';
@@ -474,7 +461,11 @@ function resolveIconKey(itemObj) {
 
 function createFoodElement(itemObj, sourceZone) {
     const el = document.createElement('div');
-    el.className = `food-item ${itemObj.state}`;
+    const isActivelyCooking =
+        (sourceZone === 'stove' && state.stoveOn && ITEMS_DB[itemObj.id].cookable && itemObj.state !== 'burnt') ||
+        (sourceZone === 'oven' && state.ovenOn && ITEMS_DB[itemObj.id].bakeable && itemObj.state !== 'burnt');
+
+    el.className = `food-item ${itemObj.state}${isActivelyCooking ? ' is-cooking' : ''}`;
 
     const iconKey = resolveIconKey(itemObj);
 
@@ -587,10 +578,10 @@ function spawnSteam() {
     const container = document.getElementById('steam-container');
     const bubble = document.createElement('div');
     bubble.className = 'steam-bubble';
-    bubble.style.left = (12 + Math.random() * 28) + 'px';
-    bubble.style.top = '8px';
+    bubble.style.left = (10 + Math.random() * 26) + 'px';
+    bubble.style.top = '6px';
     container.appendChild(bubble);
-    setTimeout(() => bubble.remove(), 1400);
+    setTimeout(() => bubble.remove(), 1350);
 }
 
 // --- 10. Посетители, заказы и рецепты ---
