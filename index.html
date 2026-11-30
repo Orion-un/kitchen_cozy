@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cozy Home Cafe — Домашняя кухня</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +23,7 @@
             </div>
             <div class="controls-panel">
                 <div class="coins-box">🪙 <span id="coins-count">0</span></div>
-                <button class="ui-btn" id="btn-recipes">📖 Книга рецептов</button>
+                <button class="ui-btn" id="btn-recipes">📖 Рецепты</button>
             </div>
         </header>
 
@@ -124,7 +124,7 @@
                 <h2 id="drawer-title">Холодильник</h2>
                 <button class="close-btn" id="btn-close-drawer">✕</button>
             </div>
-            <p class="drawer-tip">Перетащи ингредиент на доску, сковороду или тарелку</p>
+            <p class="drawer-tip">Перетащи продукт на доску, сковороду или тарелку</p>
             <div class="items-grid" id="drawer-items"></div>
         </aside>
 
@@ -138,6 +138,9 @@
                 <div class="recipes-list" id="recipes-list"></div>
             </div>
         </div>
+
+        <!-- Плавающий элемент при перетаскивании на мобильных/ПК -->
+        <div class="drag-ghost hidden" id="drag-ghost"></div>
 
         <!-- Уведомления -->
         <div class="toast-message hidden" id="toast"></div>
