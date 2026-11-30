@@ -68,7 +68,7 @@ body {
     #game-container {
         min-height: 680px;
         height: 94dvh;
-        max-height: 850px;
+        max-height: 860px;
         border-radius: 12px;
         border: 4px solid var(--wood-border);
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
@@ -168,9 +168,14 @@ body {
     align-items: flex-end;
 }
 
+.hud-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
 .sd-clock {
     padding: 6px 12px;
-    min-width: 175px;
+    min-width: 185px;
 }
 
 .clock-top {
@@ -264,16 +269,19 @@ body {
 }
 
 .coins-box {
-    padding: 8px 12px;
+    padding: 7px 12px;
     font-weight: 800;
     font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
 .ui-btn {
     background: var(--accent-warm);
     color: #fff;
     border: 2px solid var(--wood-border);
-    padding: 7px 11px;
+    padding: 7px 12px;
     border-radius: 6px;
     font-weight: 800;
     cursor: pointer;
@@ -283,7 +291,7 @@ body {
 }
 
 .ui-btn.time-btn { background: #e09f3e; }
-.ui-btn.sound-btn { padding: 7px 10px; background: #52b788; }
+.ui-btn.sound-btn { padding: 7px 11px; background: #52b788; font-size: 14px; }
 .ui-btn.muted { background: #8d8276; }
 
 .ui-btn:active {
@@ -306,15 +314,17 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
+        "upper upper"
         "art art"
         "window window"
         "spices dishes";
     gap: 10px;
     align-items: center;
     padding-top: 4px;
-    padding-bottom: 24px;
+    padding-bottom: 34px;
 }
 
+.upper-shelf-wrap { grid-area: upper; }
 .wall-art-row { grid-area: art; }
 .spices-cabinet { grid-area: spices; }
 .window-frame { grid-area: window; }
@@ -324,19 +334,56 @@ body {
     .wall-area {
         grid-template-columns: 124px minmax(0, 1fr) 124px;
         grid-template-areas:
+            "upper upper ."
             ". art ."
             "spices window dishes";
-        gap: 10px 14px;
-        padding: 2px 14px 26px;
+        gap: 8px 14px;
+        padding: 0 14px 36px;
     }
+}
+
+/* Верхняя полочка с книгами и баночками */
+.upper-shelf-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 0 12px 6px;
+    z-index: 5;
+}
+
+.upper-books {
+    font-size: 20px;
+    letter-spacing: -2px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.upper-jars {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.upper-shelf-plank {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    background: var(--wood-light);
+    border-top: 2px solid var(--wood-border);
+    border-bottom: 2px solid var(--wood-border);
+    border-radius: 2px;
+    box-shadow: 0 3px 6px rgba(40, 20, 8, 0.16);
 }
 
 /* Подвесное кашпо */
 .hanging-plant {
     position: absolute;
-    top: -4px;
-    left: 6px;
-    font-size: 26px;
+    top: 24px;
+    left: 8px;
+    font-size: 28px;
     z-index: 6;
     cursor: pointer;
     transform-origin: top center;
@@ -347,15 +394,15 @@ body {
 .wall-art-row {
     display: flex;
     justify-content: center;
-    gap: 16px;
+    gap: 20px;
     z-index: 5;
 }
 
 .wall-frame {
     background: var(--wood-light);
     border: 3px solid var(--wood-border);
-    border-radius: 4px;
-    padding: 3px;
+    border-radius: 5px;
+    padding: 4px;
     box-shadow: 0 4px 8px rgba(40, 20, 8, 0.22);
     cursor: pointer;
     transition: transform 0.2s ease;
@@ -364,50 +411,27 @@ body {
 .wall-frame:hover { transform: translateY(-2px); }
 
 .art-canvas {
-    width: 68px;
-    height: 34px;
+    width: 78px;
+    height: 40px;
     border: 1px solid var(--wood-border);
-    border-radius: 2px;
+    border-radius: 3px;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 18px;
 }
 
 .art-hills {
-    background: linear-gradient(180deg, #b8e0d2 0%, #f8ebd2 62%, #81b29a 62%, #52796f 100%);
+    background: linear-gradient(180deg, #b8e0d2 0%, #f8ebd2 60%, #81b29a 60%, #52796f 100%);
 }
 
-.art-mug {
-    background: #fff7e4;
-    font-size: 16px;
-}
+.art-mug { background: #fff7e4; }
+.art-pie { background: #ffe8c2; }
 
-/* Полка с баночками, утварью и чайником */
-.wall-shelf {
-    position: absolute;
-    left: -14px;
-    right: -14px;
-    bottom: -2px;
-    height: 10px;
-    background: var(--wood-light);
-    border-top: 2px solid var(--wood-border);
-    border-bottom: 3px solid var(--wood-border);
-    box-shadow: 0 5px 10px rgba(40, 20, 8, 0.2);
-    z-index: 5;
-}
-
-.shelf-jars {
-    position: absolute;
-    bottom: 8px;
-    left: 26px;
-    display: flex;
-    gap: 6px;
-    align-items: flex-end;
-}
-
+/* Баночки */
 .jar {
-    width: 16px;
-    height: 22px;
+    width: 18px;
+    height: 24px;
     border: 2px solid var(--wood-border);
     border-radius: 3px 3px 5px 5px;
     position: relative;
@@ -425,14 +449,43 @@ body {
 }
 
 .jar-flour { background: #fffdf7; }
-.jar-sugar { background: #f2cc8f; height: 19px; }
-.jar-tea { background: #b7e4c7; height: 24px; }
+.jar-sugar { background: #f2cc8f; height: 21px; }
+.jar-tea { background: #b7e4c7; height: 26px; }
+
+/* Основная полка с утварью, чайником и растениями */
+.wall-shelf {
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    bottom: -2px;
+    height: 11px;
+    background: var(--wood-light);
+    border-top: 2px solid var(--wood-border);
+    border-bottom: 3px solid var(--wood-border);
+    box-shadow: 0 5px 10px rgba(40, 20, 8, 0.2);
+    z-index: 6;
+}
+
+.shelf-decor-row {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.shelf-plant-left {
+    position: absolute;
+    bottom: 8px;
+    left: 28px;
+    font-size: 24px;
+    transform-origin: bottom center;
+    animation: swayPlant 4.1s ease-in-out infinite;
+}
 
 .utensil-holder {
     position: absolute;
     bottom: 8px;
-    left: 112px;
-    font-size: 16px;
+    left: 135px;
+    font-size: 21px;
     cursor: pointer;
     transition: transform 0.2s ease;
 }
@@ -442,8 +495,8 @@ body {
 .cozy-kettle {
     position: absolute;
     bottom: 8px;
-    right: 66px;
-    font-size: 24px;
+    right: 92px;
+    font-size: 28px;
     cursor: pointer;
     z-index: 7;
     transition: transform 0.2s ease;
@@ -454,15 +507,15 @@ body {
 .kettle-steam {
     position: absolute;
     top: -16px;
-    left: 2px;
+    left: 4px;
     pointer-events: none;
 }
 
 .shelf-plant {
     position: absolute;
     bottom: 8px;
-    right: 24px;
-    font-size: 20px;
+    right: 32px;
+    font-size: 24px;
     transform-origin: bottom center;
     animation: swayPlant 4.4s ease-in-out infinite reverse;
 }
@@ -482,7 +535,7 @@ body {
 }
 
 @media (min-width: 820px) {
-    .cabinet { height: 158px; }
+    .cabinet { height: 152px; }
 }
 
 .cabinet:hover { transform: translateY(-3px); }
@@ -517,7 +570,7 @@ body {
     z-index: 4;
     width: 100%;
     max-width: none;
-    height: 128px;
+    height: 126px;
     border: 8px solid var(--wood-border);
     border-radius: 8px;
     box-shadow: 0 8px 22px rgba(255, 200, 100, 0.34);
@@ -526,7 +579,7 @@ body {
 
 @media (min-width: 820px) {
     .window-frame {
-        height: 162px;
+        height: 154px;
         border-width: 10px;
     }
 }
@@ -539,7 +592,7 @@ body {
 }
 
 .time-morning .window-sky {
-    background: linear-gradient(180deg, rgba(144, 213, 255, 0.52) 0%, rgba(255, 248, 220, 0.35) 85%);
+    background: linear-gradient(180deg, rgba(144, 213, 255, 0.54) 0%, rgba(255, 248, 220, 0.36) 85%);
 }
 
 .time-sunset .window-sky {
@@ -617,8 +670,8 @@ body {
 }
 
 .time-night .cloud { opacity: 0.25; }
-.cloud-1 { width: 64px; top: 24px; left: 22%; animation: moveCloud 26s ease-in-out infinite; }
-.cloud-2 { width: 48px; top: 44px; left: 52%; animation: moveCloud 34s ease-in-out infinite reverse; }
+.cloud-1 { width: 64px; top: 24px; left: 20%; animation: moveCloud 26s ease-in-out infinite; }
+.cloud-2 { width: 48px; top: 44px; left: 48%; animation: moveCloud 34s ease-in-out infinite reverse; }
 .cloud-3 { width: 54px; top: 22px; left: 74%; animation: moveCloud 30s ease-in-out infinite; }
 
 @keyframes moveCloud {
@@ -631,7 +684,7 @@ body {
     position: absolute;
     bottom: 8px;
     width: 130px;
-    height: 70px;
+    height: 68px;
     background: rgba(116, 198, 157, 0.56);
     border-radius: 50% 50% 0 0;
     transform-origin: bottom center;
@@ -658,8 +711,8 @@ body {
 .plant-pot {
     position: absolute;
     bottom: 8px;
-    left: 24px;
-    font-size: 24px;
+    left: 26px;
+    font-size: 25px;
     transform-origin: bottom center;
     animation: swayPlant 3.8s ease-in-out infinite;
     cursor: pointer;
@@ -669,8 +722,8 @@ body {
 .sill-herb {
     position: absolute;
     bottom: 9px;
-    right: 36px;
-    font-size: 18px;
+    right: 42px;
+    font-size: 21px;
     transform-origin: bottom center;
     animation: swayPlant 4.6s ease-in-out infinite;
     z-index: 5;
@@ -734,7 +787,7 @@ body {
 @media (min-width: 900px) {
     .fridge {
         width: 184px;
-        height: 304px;
+        height: 294px;
         flex-direction: column;
         border-radius: 10px 4px 4px 10px;
         margin-right: -3px;
@@ -802,8 +855,8 @@ body {
 
 @media (min-width: 768px) {
     .countertop {
-        min-height: 230px;
-        grid-template-columns: 1.05fr 1.05fr 1.45fr 0.72fr;
+        min-height: 222px;
+        grid-template-columns: 1.05fr 1.05fr 1.55fr 0.72fr;
         border-top-width: 16px;
         padding: 12px;
     }
@@ -816,7 +869,7 @@ body {
 }
 
 .work-station {
-    min-height: 144px;
+    min-height: 142px;
     background: rgba(255, 247, 228, 0.56);
     border: 2px solid rgba(110, 63, 36, 0.35);
     border-radius: 8px;
@@ -931,7 +984,7 @@ body {
 }
 
 .stove-unit {
-    min-height: 158px;
+    min-height: 154px;
     background: #d8d2c7;
     border: 3px solid var(--wood-border);
     border-radius: 8px;
@@ -945,7 +998,7 @@ body {
 
 .stove-top {
     flex: 1;
-    min-height: 88px;
+    min-height: 86px;
     background: #3d405b;
     border: 2px solid #22223b;
     border-radius: 6px;
@@ -956,20 +1009,41 @@ body {
     padding-top: 14px;
 }
 
+.burners-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .burner {
-    width: 80px;
-    height: 80px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     background: #2b2d42;
+    border: 2px solid #22223b;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
 }
 
+.burner-secondary .grate-lines {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #4a4e69;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 8px,
+        #4a4e69 8px,
+        #4a4e69 10px
+    );
+}
+
 .fire-ring {
     position: absolute;
-    inset: 3px;
+    inset: 2px;
     border-radius: 50%;
     border: 3px solid transparent;
     transition: all 0.3s;
@@ -987,8 +1061,8 @@ body {
 }
 
 .frying-pan {
-    width: 68px;
-    height: 68px;
+    width: 60px;
+    height: 60px;
     background: #4a4e69;
     border: 3px solid #22223b;
     border-radius: 50%;
@@ -997,6 +1071,15 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 5;
+}
+
+.pan-handle {
+    position: absolute;
+    right: -14px;
+    width: 14px;
+    height: 5px;
+    background: #22223b;
+    border-radius: 0 3px 3px 0;
 }
 
 .frying-pan.sizzling {
@@ -1030,7 +1113,7 @@ body {
 }
 
 .oven-door {
-    min-height: 58px;
+    min-height: 56px;
     background: #c7c0b4;
     border: 2px solid var(--wood-border);
     border-radius: 6px;
@@ -1048,7 +1131,7 @@ body {
 
 .oven-window {
     width: 100%;
-    height: 42px;
+    height: 40px;
     background: #2b2d42;
     border: 2px solid #22223b;
     border-radius: 4px;
@@ -1084,7 +1167,7 @@ body {
 }
 
 .sink-unit {
-    min-height: 144px;
+    min-height: 142px;
     background: rgba(255, 247, 228, 0.56);
     border: 2px solid rgba(110, 63, 36, 0.35);
     border-radius: 8px;
