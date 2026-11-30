@@ -1,11 +1,13 @@
 :root {
-    --wall-color: #f6ebd9;
-    --wood-light: #d7a87e;
-    --wood-dark: #8c583a;
-    --counter-top: #fffaf0;
-    --fridge-color: #cde0d5;
-    --accent-warm: #e07a5f;
-    --text-main: #4a3728;
+    --wall-color: #f7e6c4;
+    --wood-light: #e0a96d;
+    --wood-dark: #6b3e26;
+    --wood-border: #4a2815;
+    --parchment: #fff6e0;
+    --parchment-shadow: #e6cfa0;
+    --fridge-color: #c7e2d4;
+    --accent-warm: #d96b43;
+    --text-main: #472814;
 }
 
 * {
@@ -15,11 +17,11 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 html, body {
-    background-color: #261d17;
+    background-color: #1f1712;
     min-height: 100dvh;
     width: 100%;
     color: var(--text-main);
@@ -32,17 +34,35 @@ body {
     align-items: center;
 }
 
+/* Рамка в духе Stardew Valley */
+.sd-box {
+    background: var(--parchment);
+    border: 3px solid var(--wood-border);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 0 2px #f2d59b,
+        0 4px 0 rgba(42, 22, 10, 0.45);
+}
+
 #game-container {
     position: relative;
     width: 100%;
     max-width: 1280px;
     min-height: 100dvh;
-    background: url('assets/kitchen-bg.jpg') center / cover no-repeat, var(--wall-color);
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.04) 0px,
+            rgba(255, 255, 255, 0.04) 2px,
+            transparent 2px,
+            transparent 6px
+        ),
+        url('assets/kitchen-bg.jpg') center / cover no-repeat,
+        var(--wall-color);
     overflow-y: auto;
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    transition: filter 0.7s ease;
 }
 
 @media (min-width: 900px) {
@@ -50,8 +70,9 @@ body {
         min-height: 680px;
         height: 94dvh;
         max-height: 830px;
-        border-radius: 18px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        border-radius: 10px;
+        border: 4px solid var(--wood-border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 }
 
@@ -70,11 +91,11 @@ body {
 }
 
 .time-sunset .sunlight-overlay {
-    background: linear-gradient(125deg, rgba(255, 166, 110, 0.38) 0%, rgba(235, 118, 92, 0.18) 52%, rgba(76, 42, 68, 0.22) 100%);
+    background: linear-gradient(125deg, rgba(255, 166, 110, 0.4) 0%, rgba(235, 118, 92, 0.2) 52%, rgba(76, 42, 68, 0.24) 100%);
 }
 
 .time-night .sunlight-overlay {
-    background: radial-gradient(circle at 68% 42%, rgba(255, 206, 128, 0.18) 0%, rgba(26, 32, 58, 0.48) 75%);
+    background: radial-gradient(circle at 68% 42%, rgba(255, 206, 128, 0.18) 0%, rgba(22, 28, 54, 0.5) 75%);
 }
 
 .sun-rays {
@@ -93,10 +114,6 @@ body {
 
 .time-night .sun-rays {
     opacity: 0;
-}
-
-.time-sunset .sun-rays {
-    background: radial-gradient(ellipse at top left, rgba(255, 182, 115, 0.34), rgba(255, 130, 90, 0.06) 60%, transparent 75%);
 }
 
 @keyframes breatheLight {
@@ -121,17 +138,16 @@ body {
     width: 4px;
     height: 4px;
     background: rgba(255, 252, 232, 0.9);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(255, 235, 170, 0.8);
+    border-radius: 2px;
     animation: floatDust 8s infinite ease-in-out;
 }
 
 @keyframes floatDust {
-    0%, 100% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0.2; }
-    50% { transform: translateY(-28px) translateX(18px) scale(1.2); opacity: 0.9; }
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+    50% { transform: translateY(-28px) translateX(18px); opacity: 0.9; }
 }
 
-/* --- Верхняя панель и карточка гостя --- */
+/* --- Верхняя панель и HUD --- */
 .top-bar {
     position: relative;
     z-index: 60;
@@ -143,19 +159,57 @@ body {
     padding: 12px 16px;
 }
 
-.orders-panel, .controls-panel {
+.orders-panel, .hud-cluster, .controls-panel {
     display: flex;
     gap: 8px;
     align-items: center;
     flex-wrap: wrap;
 }
 
+.hud-cluster {
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.sd-clock {
+    padding: 6px 12px;
+    min-width: 175px;
+}
+
+.clock-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.energy-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.energy-bar {
+    flex: 1;
+    height: 8px;
+    background: #d8c298;
+    border: 2px solid var(--wood-border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.energy-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #74c69d, #52b788);
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
 .order-card {
-    background: rgba(255, 253, 249, 0.96);
-    border: 2px solid #e6d5c1;
-    border-radius: 14px;
     padding: 9px 14px;
-    box-shadow: 0 6px 16px rgba(74, 55, 40, 0.15);
     max-width: 390px;
 }
 
@@ -172,9 +226,9 @@ body {
 .guest-avatar {
     width: 42px;
     height: 42px;
-    border-radius: 50%;
-    background: #f6ebd9;
-    border: 2px solid var(--wood-light);
+    border-radius: 6px;
+    background: #f2d59b;
+    border: 2px solid var(--wood-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -185,10 +239,11 @@ body {
 .order-badge {
     font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background: #f2cc8f;
-    padding: 2px 8px;
-    border-radius: 20px;
+    letter-spacing: 0.6px;
+    background: #e9a85b;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 3px;
     font-weight: bold;
 }
 
@@ -200,57 +255,52 @@ body {
 .guest-quote {
     font-size: 12px;
     font-style: italic;
-    color: #6b5342;
+    color: #694429;
     margin-top: 4px;
 }
 
 .order-req {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--accent-warm);
     margin-top: 3px;
 }
 
 .coins-box {
-    background: rgba(255, 253, 249, 0.95);
-    border: 2px solid #e6d5c1;
     padding: 8px 12px;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 15px;
+    font-weight: 800;
+    font-size: 14px;
 }
 
 .ui-btn {
     background: var(--accent-warm);
-    color: white;
-    border: none;
-    padding: 9px 13px;
-    border-radius: 12px;
-    font-weight: bold;
+    color: #fff;
+    border: 2px solid var(--wood-border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 0 #b85d43;
-    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 3px 0 var(--wood-border);
+    transition: transform 0.1s ease;
     font-size: 13px;
 }
 
 .ui-btn.time-btn {
-    background: #e9a85b;
-    box-shadow: 0 4px 0 #b87b35;
+    background: #e09f3e;
 }
 
 .ui-btn.sound-btn {
-    padding: 9px 11px;
-    background: #81b29a;
-    box-shadow: 0 4px 0 #52796f;
+    padding: 8px 10px;
+    background: #52b788;
 }
 
 .ui-btn.muted {
-    background: #a89f91;
-    box-shadow: 0 4px 0 #7a7267;
+    background: #8d8276;
 }
 
 .ui-btn:active {
-    transform: translateY(3px) scale(0.97);
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--wood-border);
 }
 
 /* --- Сцена кухни --- */
@@ -278,17 +328,15 @@ body {
     }
 }
 
-/* Шкафчики */
 .cabinet {
     height: 128px;
-    background: rgba(215, 168, 126, 0.82);
-    backdrop-filter: blur(1px);
-    border: 3px solid var(--wood-dark);
-    border-radius: 12px;
+    background: rgba(224, 169, 109, 0.88);
+    border: 3px solid var(--wood-border);
+    border-radius: 6px;
     padding: 6px;
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease;
+    box-shadow: 0 5px 0 rgba(74, 40, 21, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -299,25 +347,25 @@ body {
 }
 
 .cabinet:hover {
-    transform: translateY(-4px) scale(1.02);
+    transform: translateY(-3px);
 }
 
 .cabinet:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
 }
 
 .cabinet-door {
     width: 100%;
     height: 100%;
     border: 2px solid var(--wood-dark);
-    border-radius: 8px;
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
-    background: rgba(226, 182, 141, 0.88);
-    font-weight: bold;
+    background: rgba(235, 185, 128, 0.9);
+    font-weight: 800;
     font-size: 13px;
 }
 
@@ -325,22 +373,22 @@ body {
     position: absolute;
     right: 8px;
     width: 5px;
-    height: 24px;
-    background: var(--wood-dark);
-    border-radius: 4px;
+    height: 22px;
+    background: var(--wood-border);
+    border-radius: 2px;
 }
 
-/* Окно и небо по времени суток */
+/* Окно */
 .window-frame {
     width: 100%;
     max-width: 340px;
     height: 145px;
     margin: 0 auto;
     background: rgba(255, 253, 249, 0.35);
-    border: 8px solid var(--wood-dark);
-    border-radius: 14px;
+    border: 8px solid var(--wood-border);
+    border-radius: 8px;
     position: relative;
-    box-shadow: 0 8px 22px rgba(255, 200, 100, 0.35);
+    box-shadow: 0 8px 20px rgba(255, 200, 100, 0.35);
     overflow: hidden;
 }
 
@@ -359,15 +407,15 @@ body {
 }
 
 .time-morning .window-sky {
-    background: linear-gradient(180deg, rgba(168, 218, 220, 0.35) 0%, rgba(241, 250, 238, 0.22) 75%, rgba(255, 232, 179, 0.32) 100%);
+    background: linear-gradient(180deg, rgba(144, 213, 255, 0.42) 0%, rgba(255, 248, 220, 0.25) 85%);
 }
 
 .time-sunset .window-sky {
-    background: linear-gradient(180deg, rgba(124, 92, 150, 0.45) 0%, rgba(247, 140, 107, 0.42) 65%, rgba(255, 204, 112, 0.4) 100%);
+    background: linear-gradient(180deg, rgba(124, 92, 150, 0.48) 0%, rgba(247, 140, 107, 0.45) 65%, rgba(255, 204, 112, 0.42) 100%);
 }
 
 .time-night .window-sky {
-    background: linear-gradient(180deg, rgba(22, 29, 58, 0.72) 0%, rgba(44, 58, 96, 0.62) 100%);
+    background: linear-gradient(180deg, rgba(20, 27, 56, 0.78) 0%, rgba(42, 56, 94, 0.66) 100%);
 }
 
 .sun-glow {
@@ -382,16 +430,14 @@ body {
     animation: sunPulse 5s ease-in-out infinite;
 }
 
-.time-night .sun-glow {
-    opacity: 0;
-}
+.time-night .sun-glow { opacity: 0; }
 
 .moon-glow {
     position: absolute;
     top: 16px;
     right: 26px;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #fff6cc;
     box-shadow: 0 0 18px rgba(255, 244, 194, 0.85);
@@ -399,9 +445,7 @@ body {
     transition: opacity 0.8s ease;
 }
 
-.time-night .moon-glow {
-    opacity: 1;
-}
+.time-night .moon-glow { opacity: 1; }
 
 @keyframes sunPulse {
     0%, 100% { transform: scale(0.95); opacity: 0.85; }
@@ -410,16 +454,13 @@ body {
 
 .cloud {
     position: absolute;
-    background: rgba(255, 255, 255, 0.78);
-    border-radius: 20px;
-    height: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    border-radius: 10px;
+    height: 12px;
     transition: opacity 0.8s ease;
 }
 
-.time-night .cloud {
-    opacity: 0.25;
-}
-
+.time-night .cloud { opacity: 0.25; }
 .cloud-1 { width: 58px; top: 28px; left: 25px; animation: moveCloud 26s ease-in-out infinite; }
 .cloud-2 { width: 44px; top: 52px; left: 130px; animation: moveCloud 34s ease-in-out infinite reverse; }
 
@@ -435,7 +476,7 @@ body {
     right: -12px;
     width: 100px;
     height: 74px;
-    background: rgba(129, 178, 154, 0.48);
+    background: rgba(116, 198, 157, 0.52);
     border-radius: 50% 50% 0 0;
     transform-origin: bottom center;
     animation: breezeLeaves 4.5s ease-in-out infinite;
@@ -451,7 +492,7 @@ body {
     bottom: 0;
     width: 100%;
     height: 12px;
-    background: var(--wood-dark);
+    background: var(--wood-border);
 }
 
 .plant-pot {
@@ -484,19 +525,17 @@ body {
     }
 }
 
-/* Холодильник */
 .fridge {
     width: 100%;
     height: 84px;
-    background: rgba(205, 224, 213, 0.88);
-    backdrop-filter: blur(1px);
-    border: 3px solid #8fa89b;
-    border-radius: 14px;
+    background: rgba(199, 226, 212, 0.9);
+    border: 3px solid #5c7a6b;
+    border-radius: 8px;
     display: flex;
     flex-direction: row;
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    transition: transform 0.2s ease;
+    box-shadow: 0 5px 0 rgba(42, 22, 10, 0.35);
     z-index: 10;
 }
 
@@ -505,39 +544,30 @@ body {
         width: 185px;
         height: 320px;
         flex-direction: column;
-        border-radius: 18px 18px 8px 8px;
     }
 }
 
-.fridge:hover {
-    transform: translateY(-4px);
-}
+.fridge:hover { transform: translateY(-3px); }
 
 .fridge-top {
     flex: 1;
-    border-right: 3px solid #8fa89b;
+    border-right: 3px solid #5c7a6b;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.fridge-bottom {
-    width: 34%;
-    position: relative;
-}
+.fridge-bottom { width: 34%; position: relative; }
 
 @media (min-width: 900px) {
     .fridge-top {
         flex: none;
         height: 62%;
         border-right: none;
-        border-bottom: 4px solid #8fa89b;
+        border-bottom: 3px solid #5c7a6b;
     }
-    .fridge-bottom {
-        width: 100%;
-        height: 38%;
-    }
+    .fridge-bottom { width: 100%; height: 38%; }
 }
 
 .fridge-handle {
@@ -545,29 +575,28 @@ body {
     right: 10px;
     top: 22%;
     width: 6px;
-    height: 32px;
-    background: #f4f1de;
-    border: 2px solid #8fa89b;
-    border-radius: 6px;
+    height: 30px;
+    background: #fffdf7;
+    border: 2px solid #5c7a6b;
+    border-radius: 3px;
 }
 
 .fridge-label {
-    font-weight: bold;
-    color: #4f6d5e;
-    background: rgba(255,255,255,0.85);
+    font-weight: 800;
+    color: #385245;
+    background: rgba(255,255,255,0.88);
     padding: 4px 10px;
-    border-radius: 8px;
+    border-radius: 4px;
+    border: 2px solid #5c7a6b;
     font-size: 13px;
 }
 
-/* Столешница */
 .countertop {
     flex: 1;
-    background: rgba(215, 168, 126, 0.85);
-    backdrop-filter: blur(1px);
-    border: 3px solid var(--wood-dark);
-    border-top: 12px solid var(--counter-top);
-    border-radius: 14px;
+    background: rgba(224, 169, 109, 0.88);
+    border: 3px solid var(--wood-border);
+    border-top: 12px solid #fff6e0;
+    border-radius: 8px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -586,9 +615,9 @@ body {
 
 .work-station {
     min-height: 150px;
-    background: rgba(255, 250, 240, 0.74);
-    border: 2px dashed rgba(140, 88, 58, 0.45);
-    border-radius: 12px;
+    background: rgba(255, 246, 224, 0.78);
+    border: 2px dashed rgba(74, 40, 21, 0.55);
+    border-radius: 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -599,8 +628,8 @@ body {
 }
 
 .work-station.drag-over {
-    background: rgba(129, 178, 154, 0.52);
-    border-color: #3d7a5d;
+    background: rgba(116, 198, 157, 0.45);
+    border-color: #2d6a4f;
     transform: scale(1.02);
 }
 
@@ -619,27 +648,27 @@ body {
     position: absolute;
     top: 5px;
     font-size: 10px;
-    font-weight: bold;
-    color: #7a5238;
-    background: rgba(255, 253, 249, 0.88);
+    font-weight: 800;
+    color: var(--text-main);
+    background: rgba(255, 246, 224, 0.92);
+    border: 1px solid var(--wood-border);
     padding: 1px 6px;
-    border-radius: 6px;
+    border-radius: 4px;
     text-align: center;
     z-index: 12;
 }
 
-/* Разделочная доска */
 .cutting-board {
     width: 122px;
     height: 84px;
     background: #c68b59;
-    border: 3px solid #8c583a;
-    border-radius: 12px;
+    border: 3px solid var(--wood-border);
+    border-radius: 6px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    box-shadow: 0 4px 0 #8c583a;
+    box-shadow: 0 3px 0 var(--wood-border);
 }
 
 .fx-layer {
@@ -652,9 +681,9 @@ body {
 
 .chop-spark {
     position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
     background: #ff9f1c;
     animation: sparkFly 0.55s ease-out forwards;
 }
@@ -664,48 +693,40 @@ body {
     100% { transform: translate(var(--dx, 20px), var(--dy, -25px)) scale(0.2); opacity: 0; }
 }
 
-/* Тарелка подачи */
 .serving-plate {
     width: 108px;
     height: 108px;
     background: #ffffff;
-    border: 5px solid #e0dcd3;
+    border: 4px solid #c9b99f;
     border-radius: 50%;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     position: relative;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 5px 0 rgba(74, 40, 21, 0.2);
 }
 
 .serve-btn {
     position: absolute;
     bottom: 4px;
-    background: #81b29a;
+    background: #52b788;
     color: white;
-    border: none;
-    padding: 5px 11px;
-    border-radius: 20px;
-    font-weight: bold;
+    border: 2px solid var(--wood-border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 800;
     font-size: 11px;
     cursor: pointer;
-    box-shadow: 0 3px 0 #52796f;
+    box-shadow: 0 2px 0 var(--wood-border);
     z-index: 20;
-    animation: pulseBtn 1.8s ease-in-out infinite;
 }
 
-@keyframes pulseBtn {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-/* Плита и Духовка */
 .stove-unit {
     min-height: 165px;
-    background: rgba(232, 228, 220, 0.94);
-    border: 3px solid #9e9a91;
-    border-radius: 12px;
+    background: #d8d2c7;
+    border: 3px solid var(--wood-border);
+    border-radius: 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -717,7 +738,8 @@ body {
     flex: 1;
     min-height: 92px;
     background: #3d405b;
-    border-radius: 8px;
+    border: 2px solid #22223b;
+    border-radius: 4px;
     position: relative;
     display: flex;
     justify-content: center;
@@ -782,7 +804,7 @@ body {
     position: absolute;
     bottom: 5px;
     left: 6px;
-    background: #f4f1de;
+    background: #fff6e0;
     border: 2px solid #22223b;
     border-radius: 50%;
     width: 25px;
@@ -798,30 +820,29 @@ body {
     background: #ffd166;
 }
 
-/* Интерактивная духовка */
 .oven-door {
     min-height: 62px;
-    background: #d6d2c9;
-    border: 2px solid #aba69b;
-    border-radius: 8px;
+    background: #c7c0b4;
+    border: 2px solid var(--wood-border);
+    border-radius: 4px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     padding: 4px 6px 4px 34px;
-    transition: background 0.2s, border-color 0.2s;
 }
 
 .oven-door.drag-over {
     background: #ffe8c2;
-    border-color: #e07a5f;
+    border-color: var(--accent-warm);
 }
 
 .oven-window {
     width: 100%;
     height: 46px;
     background: #2b2d42;
-    border-radius: 6px;
+    border: 2px solid #22223b;
+    border-radius: 4px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -833,11 +854,10 @@ body {
     position: absolute;
     inset: 0;
     background: radial-gradient(circle, rgba(255, 136, 28, 0.12), transparent 75%);
-    transition: background 0.4s ease;
 }
 
 .oven-warmth.active {
-    background: radial-gradient(circle, rgba(255, 145, 36, 0.65), rgba(224, 90, 40, 0.25) 75%);
+    background: radial-gradient(circle, rgba(255, 145, 36, 0.68), rgba(224, 90, 40, 0.28) 75%);
     animation: ovenGlow 1.6s ease-in-out infinite;
 }
 
@@ -854,12 +874,11 @@ body {
     50% { opacity: 1; }
 }
 
-/* Раковина */
 .sink-unit {
     min-height: 150px;
-    background: rgba(207, 216, 220, 0.92);
-    border: 3px solid #90a4ae;
-    border-radius: 12px;
+    background: #cfd8dc;
+    border: 3px solid var(--wood-border);
+    border-radius: 6px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -872,27 +891,25 @@ body {
 .faucet {
     width: 10px;
     height: 20px;
-    background: #78909c;
-    border-radius: 4px 4px 0 0;
+    background: #607d8b;
+    border-radius: 3px 3px 0 0;
     margin-bottom: 4px;
 }
 
 .sink-basin {
     width: 85%;
     height: 78px;
-    background: rgba(236, 239, 241, 0.92);
-    border: 2px solid #b0bec5;
-    border-radius: 8px;
+    background: #eceff1;
+    border: 2px solid #78909c;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
 }
 
-/* --- Ингредиенты и анимации готовки --- */
-.food-item, .storage-slot {
-    touch-action: none;
-}
+/* --- Ингредиенты --- */
+.food-item, .storage-slot { touch-action: none; }
 
 .food-item {
     width: 50px;
@@ -913,35 +930,27 @@ body {
     100% { transform: scale(1); }
 }
 
-.food-item:active {
-    cursor: grabbing;
-    transform: scale(1.14);
-}
-
-.food-item.cooked {
-    filter: sepia(0.34) saturate(1.4) brightness(0.98);
-}
-
-.food-item.burnt {
-    filter: brightness(0.25) grayscale(0.8);
-}
+.food-item:active { cursor: grabbing; transform: scale(1.14); }
+.food-item.cooked { filter: sepia(0.34) saturate(1.4) brightness(0.98); }
+.food-item.burnt { filter: brightness(0.25) grayscale(0.8); }
 
 .sprite-img {
     width: 36px;
     height: 36px;
     object-fit: cover;
-    border-radius: 9px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    border-radius: 6px;
+    border: 2px solid var(--wood-border);
     pointer-events: none;
 }
 
 .food-label {
     font-size: 9px;
-    background: rgba(255, 255, 255, 0.94);
+    background: #fff6e0;
+    border: 1px solid var(--wood-border);
     padding: 1px 4px;
-    border-radius: 6px;
+    border-radius: 3px;
     margin-top: -2px;
-    font-weight: bold;
+    font-weight: 800;
     white-space: nowrap;
     pointer-events: none;
 }
@@ -950,24 +959,24 @@ body {
     position: absolute;
     bottom: -6px;
     width: 42px;
-    height: 4px;
-    background: rgba(0,0,0,0.45);
-    border-radius: 4px;
+    height: 5px;
+    background: #2b2d42;
+    border: 1px solid #fff6e0;
     overflow: hidden;
 }
 
 .cook-progress-bar {
     height: 100%;
     width: 0%;
-    background: #81b29a;
+    background: #52b788;
     transition: width 0.2s linear, background 0.3s;
 }
 
 .steam-bubble {
     position: absolute;
-    width: 11px;
-    height: 11px;
-    background: rgba(255, 255, 255, 0.8);
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.82);
     border-radius: 50%;
     animation: riseSteam 1.4s ease-out forwards;
     pointer-events: none;
@@ -978,32 +987,48 @@ body {
     100% { transform: translateY(-48px) scale(1.7); opacity: 0; }
 }
 
-/* Плавающий призрак при перетаскивании */
+/* Всплывающие награды (+45g, ❤️) */
+.popups-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 150;
+}
+
+.floating-reward {
+    position: fixed;
+    font-weight: 900;
+    font-size: 18px;
+    color: #ffd166;
+    text-shadow: 0 2px 0 var(--wood-border), 0 0 8px rgba(0,0,0,0.45);
+    animation: floatReward 1.2s ease-out forwards;
+}
+
+@keyframes floatReward {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-55px) scale(1.15); opacity: 0; }
+}
+
 .drag-ghost {
     position: fixed;
     pointer-events: none;
     z-index: 200;
     transform: translate(-50%, -50%) scale(1.14) rotate(-3deg);
-    background: rgba(255, 253, 249, 0.94);
-    border: 2px solid var(--accent-warm);
-    border-radius: 14px;
+    background: var(--parchment);
+    border: 3px solid var(--wood-border);
+    border-radius: 8px;
     padding: 6px;
-    box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
 }
 
-/* --- Выдвижные окна и модалки --- */
 .drawer-modal {
     position: fixed;
     bottom: 12px;
     left: 12px;
     right: 12px;
     max-width: 360px;
-    background: #fffdf9;
-    border: 3px solid var(--wood-dark);
-    border-radius: 16px;
     padding: 14px;
     z-index: 80;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
     animation: popIn 0.22s ease-out;
 }
 
@@ -1024,7 +1049,7 @@ body {
 
 .drawer-tip {
     font-size: 12px;
-    color: #7a6250;
+    color: #694429;
     margin-bottom: 10px;
 }
 
@@ -1035,28 +1060,23 @@ body {
 }
 
 .storage-slot {
-    background: #f6ebd9;
-    border: 2px solid #e6d5c1;
-    border-radius: 10px;
+    background: #f2d59b;
+    border: 2px solid var(--wood-border);
+    border-radius: 6px;
     padding: 8px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: grab;
-    transition: transform 0.15s ease, border-color 0.15s;
-}
-
-.storage-slot:hover {
-    border-color: var(--accent-warm);
-    transform: translateY(-2px);
 }
 
 .close-btn {
-    background: #e6d5c1;
-    border: none;
+    background: #e9a85b;
+    color: #fff;
+    border: 2px solid var(--wood-border);
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -1064,7 +1084,7 @@ body {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(43, 33, 26, 0.6);
+    background: rgba(25, 16, 10, 0.65);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1077,16 +1097,13 @@ body {
     max-width: 100%;
     max-height: 85dvh;
     overflow-y: auto;
-    background: #fffdf9;
-    border: 4px solid var(--wood-dark);
-    border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
 }
 
 .recipe-item {
-    background: #f6ebd9;
-    border-radius: 10px;
+    background: #f2d59b;
+    border: 2px solid var(--wood-border);
+    border-radius: 6px;
     padding: 12px;
     margin-top: 10px;
 }
@@ -1103,14 +1120,15 @@ body {
     left: 16px;
     max-width: 380px;
     margin-left: auto;
-    background: #3d405b;
-    color: white;
+    background: var(--parchment);
+    color: var(--text-main);
+    border: 3px solid var(--wood-border);
     padding: 10px 16px;
-    border-radius: 12px;
-    font-weight: bold;
+    border-radius: 6px;
+    font-weight: 800;
     font-size: 13px;
     z-index: 120;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    box-shadow: 0 5px 0 rgba(42, 22, 10, 0.45);
     animation: popIn 0.2s ease-out;
 }
 
