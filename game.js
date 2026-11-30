@@ -142,7 +142,7 @@ const TIME_MODES = [
 const state = {
     coins: 0,
     day: 1,
-    minutesOfDay: 8 * 60, // 08:00
+    minutesOfDay: 8 * 60,
     energy: 100,
     currentOrderIndex: 0,
     timeIndex: 0,
@@ -174,7 +174,6 @@ function valleyClockTick() {
         state.energy = Math.min(100, state.energy + 1);
     }
 
-    // Мягкая автоматическая смена настроения дня по часам, если игрок сам не переключил
     if (state.minutesOfDay >= 17 * 60 && state.minutesOfDay < 20 * 60 && state.timeIndex === 0) {
         state.timeIndex = 1;
         applyTimeMode();
@@ -403,7 +402,7 @@ function applyDropToZone(targetZone, x, y) {
         soundFX.chop();
         bounceStation('station-sink');
         spawnFloatingPopup('💧', x, y);
-        showToast('💧 Продукт выброшен в раковину');
+        showToast('💧 Продукт выброшен в мойку');
     }
 
     renderStations();
